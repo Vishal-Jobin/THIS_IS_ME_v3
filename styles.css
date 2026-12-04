@@ -3146,3 +3146,4 @@ html.route-enter--home .transition-curtain{clip-path:inset(0);animation:ip-home-
 .work-visual:has(.work-bg-frame) .visual-grid,.work-visual:has(.work-bg-frame) .visual-orbit,.work-visual:has(.work-bg-frame) .visual-sphere,.feature-art.has-live-frame .feature-shape,.feature-art.has-live-frame .feature-orb,.feature-art.has-live-frame .feature-art-word{display:none}
 .feature-title,.work-visual .visual-type,.modal-art-text{white-space:nowrap;font-size:clamp(24px,3.8vw,54px)}
 .cert-modal-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.work-visual .work-bg-photo,.work-visual .work-bg-frame{filter:none!important;opacity:1!important}
