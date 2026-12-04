@@ -752,9 +752,15 @@
       title.innerHTML = p.art; desc.textContent = p.desc; idx.textContent = `Project ${String(activeProject + 1).padStart(3, '0')} / 004`; details.innerHTML = `<span>${p.category}</span><span>${p.role.split(' · ')[0]}</span><span>${p.year}</span>`;
       art.dataset.art = String(activeProject % 4); $('#featureArtIndex').textContent = `IP—${String(activeProject + 1).padStart(3,'0')} / ${p.category.toUpperCase()}`; artWord.innerHTML = p.art;
       const artFrame = $('#featureArtFrame');
+      art.classList.toggle('has-live-frame', Boolean(p.demoUrl));
       if (artFrame) {
         if (p.demoUrl) { artFrame.src = p.demoUrl; artFrame.style.display = 'block'; }
         else { artFrame.style.display = 'none'; }
+      }
+      const visitBtn = $('#featureVisit');
+      if (visitBtn) {
+        if (p.demoUrl) { visitBtn.href = p.demoUrl; visitBtn.style.display = 'inline-flex'; }
+        else { visitBtn.style.display = 'none'; }
       }
       $$('#featureProgress button').forEach((b, i) => b.classList.toggle('active', i === activeProject % 4));
       $('#featureOpen').href = `#project-${p.id}`; $('#featureOpen').dataset.projectId = p.id;
@@ -934,6 +940,11 @@
     if (certBtn) {
       if (a.certUrl) { certBtn.href = a.certUrl; certBtn.style.display = 'inline-flex'; }
       else { certBtn.style.display = 'none'; }
+    }
+    const certFrame = $('#achievementModalFrame'), certArt = $('#achievementModalArt');
+    if (certFrame) {
+      if (a.certUrl) { certFrame.src = `${a.certUrl}#toolbar=0&navpanes=0`; certFrame.style.display = 'block'; if (certArt) certArt.style.display = 'none'; }
+      else { certFrame.style.display = 'none'; if (certArt) certArt.style.display = 'block'; }
     }
     $('#achievementModalDetails').innerHTML = `<div><label>Category</label><span>${a.category}</span></div><div><label>Year</label><span>${a.year}</span></div><div><label>Issuer / context</label><span>${a.issuer}</span></div><div><label>Verification</label><span>Sample entry — add a real credential or evidence</span></div>`;
     achievementModal.classList.add('active'); achievementModal.setAttribute('aria-hidden','false'); document.body.dataset.modalOpen = 'true'; $('.modal-close', achievementModal)?.focus();
