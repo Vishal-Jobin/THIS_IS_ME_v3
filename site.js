@@ -751,6 +751,11 @@
     const update = () => {
       title.innerHTML = p.art; desc.textContent = p.desc; idx.textContent = `Project ${String(activeProject + 1).padStart(3, '0')} / 004`; details.innerHTML = `<span>${p.category}</span><span>${p.role.split(' · ')[0]}</span><span>${p.year}</span>`;
       art.dataset.art = String(activeProject % 4); $('#featureArtIndex').textContent = `IP—${String(activeProject + 1).padStart(3,'0')} / ${p.category.toUpperCase()}`; artWord.innerHTML = p.art;
+      const artFrame = $('#featureArtFrame');
+      if (artFrame) {
+        if (p.demoUrl) { artFrame.src = p.demoUrl; artFrame.style.display = 'block'; }
+        else { artFrame.style.display = 'none'; }
+      }
       $$('#featureProgress button').forEach((b, i) => b.classList.toggle('active', i === activeProject % 4));
       $('#featureOpen').href = `#project-${p.id}`; $('#featureOpen').dataset.projectId = p.id;
       stage.classList.remove('feature-state-enter'); void stage.offsetWidth; stage.classList.add('feature-state-enter');
