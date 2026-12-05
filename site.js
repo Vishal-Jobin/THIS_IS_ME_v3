@@ -1028,8 +1028,8 @@
       const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(36,1,.1,100); camera.position.z = innerWidth < 640 ? 4.8 : 4.25;
       const root = new THREE.Group(); scene.add(root);
       const fallbackTex = new THREE.CanvasTexture(makeEarthTexture()); fallbackTex.colorSpace = THREE.SRGBColorSpace;
-      const earthMat = new THREE.MeshPhongMaterial({map:fallbackTex,shininess:18,specular:new THREE.Color('#7dd3fc'),emissive:new THREE.Color('#091322')});
-      new THREE.TextureLoader().load('https://unpkg.com/three-globe/example/img/earth-night.jpg', tex => { tex.colorSpace = THREE.SRGBColorSpace; earthMat.map = tex; earthMat.needsUpdate = true; });
+      const earthMat = new THREE.MeshPhongMaterial({map:fallbackTex,shininess:14,specular:new THREE.Color('#93c5fd'),emissive:new THREE.Color('#0c192c'),emissiveIntensity:.35});
+      new THREE.TextureLoader().load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg', tex => { tex.colorSpace = THREE.SRGBColorSpace; earthMat.map = tex; earthMat.needsUpdate = true; });
       const earth = new THREE.Mesh(new THREE.SphereGeometry(1.36,96,96), earthMat); root.add(earth);
       root.add(new THREE.Mesh(new THREE.SphereGeometry(1.368,36,36),new THREE.MeshBasicMaterial({color:0x93c5fd,wireframe:true,transparent:true,opacity:.04})));
       root.add(new THREE.Mesh(new THREE.SphereGeometry(1.425,48,48),new THREE.MeshBasicMaterial({color:0x60a5fa,transparent:true,opacity:.095,side:THREE.BackSide})));
