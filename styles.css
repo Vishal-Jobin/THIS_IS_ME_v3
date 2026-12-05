@@ -3147,3 +3147,7 @@ html.route-enter--home .transition-curtain{clip-path:inset(0);animation:ip-home-
 .feature-title,.work-visual .visual-type,.modal-art-text{white-space:nowrap;font-size:clamp(24px,3.8vw,54px)}
 .cert-modal-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 .work-visual .work-bg-photo,.work-visual .work-bg-frame{filter:none!important;opacity:1!important}
+.work-card-info{padding:18px 4px 0}
+.work-card-info h3{font:700 clamp(26px,3.2vw,42px)/.95 var(--display);letter-spacing:-.055em;text-transform:uppercase;margin:0 0 10px;transition:color .25s}
+.work-card:hover .work-card-info h3{color:var(--accent)}
+.work-meta{font:10px/1.5 var(--mono);letter-spacing:.05em;color:var(--muted)}
