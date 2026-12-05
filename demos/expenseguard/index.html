@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExpenseGuard — Business Expense &amp; Audit Platform</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:#0b0f17;color:#f1f5f9;min-height:100vh}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-bottom:1px solid #1e293b;background:#0f172a}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+  .brand img{width:30px;height:30px;border-radius:8px;background:#fff;padding:2px}
+  .btn{background:#10b981;color:#052e16;border:0;padding:8px 15px;border-radius:9px;font-weight:700;font-size:12px;text-decoration:none}
+  main{max-width:960px;margin:28px auto;padding:0 22px}
+  .hero{background:#111827;border:1px solid #1e293b;border-radius:18px;padding:28px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  h1{font-size:clamp(24px,3.6vw,36px);letter-spacing:-.03em;margin-bottom:8px}
+  p{color:#94a3b8;font-size:14px;line-height:1.6;max-width:560px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+  .stat{background:#111827;border:1px solid #1e293b;border-radius:14px;padding:16px}
+  .stat small{display:block;color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+  .stat strong{font-size:22px;color:#10b981}
+  table{width:100%;border-collapse:collapse;background:#111827;border:1px solid #1e293b;border-radius:14px;overflow:hidden}
+  th,td{padding:12px 16px;text-align:left;border-bottom:1px solid #1e293b;font-size:13px}
+  th{color:#94a3b8;font-size:11px;text-transform:uppercase;background:#0f172a}
+  .badge{padding:3px 9px;border-radius:999px;font-size:11px;background:rgba(16,185,129,.15);color:#34d399}
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="logo.png" alt="ExpenseGuard logo"><span>ExpenseGuard</span></div>
+    <a class="btn" href="https://cautious-guard-biz-flow.base44.app/" target="_blank" rel="noopener">Open Live App ↗</a>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Centralized Business Expense &amp; Audit Control.</h1>
+        <p>Manage employee expenses, monitor real-time balances, and maintain a detailed audit trail of every financial transaction.</p>
+      </div>
+      <a class="btn" href="https://cautious-guard-biz-flow.base44.app/" target="_blank" rel="noopener">Launch ExpenseGuard ↗</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>Real-Time Balance</small><strong>$48,250</strong></div>
+      <div class="stat"><small>Pending Approvals</small><strong style="color:#f59e0b">04</strong></div>
+      <div class="stat"><small>Audit Trail</small><strong>100% Verified</strong></div>
+    </div>
+    <table>
+      <thead><tr><th>Transaction</th><th>Department</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Cloud Infrastructure</td><td>Engineering</td><td>$1,240.00</td><td><span class="badge">Approved</span></td></tr>
+        <tr><td>Client Travel</td><td>Operations</td><td>$485.00</td><td><span class="badge">Audited</span></td></tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HouseHive — Shared household inventory, bills &amp; reminders</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',system-ui,sans-serif;background:#fffbf2;color:#1f1a14;min-height:100vh}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-bottom:1px solid #efe4cf;background:#fffdf8}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .brand img{width:32px;height:32px;border-radius:8px}
+  .btn{background:#f59e0b;color:#1f1a14;border:0;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;text-decoration:none;cursor:pointer}
+  main{max-width:980px;margin:32px auto;padding:0 24px}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;background:#fff;border:1px solid #efe4cf;border-radius:20px;padding:30px;margin-bottom:24px}
+  h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin-bottom:12px;letter-spacing:-.03em}
+  p{color:#6b5e4c;font-size:15px;line-height:1.6;margin-bottom:18px}
+  .preview{width:100%;border-radius:14px;border:1px solid #efe4cf;display:block}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:#fff;border:1px solid #efe4cf;border-radius:14px;padding:18px}
+  .card h3{font-size:15px;margin-bottom:6px}.card span{font-size:13px;color:#6b5e4c;line-height:1.5}
+  @media(max-width:740px){.hero,.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="logo.png" alt="HouseHive logo"><span>HouseHive</span></div>
+    <a class="btn" href="https://honey-house-harmony.lovable.app/" target="_blank" rel="noopener">Open Live App ↗</a>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Shared household inventory, bills &amp; reminders.</h1>
+        <p>Track what your household owns, get expiry and bill alerts, split costs fairly and stop buying duplicates. Built for roommates, families and hostel students.</p>
+        <a class="btn" href="https://honey-house-harmony.lovable.app/" target="_blank" rel="noopener">Launch HouseHive ↗</a>
+      </div>
+      <img class="preview" src="preview.png" alt="HouseHive preview">
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Shared Inventory</h3><span>Know what’s in the fridge, pantry, or dorm before anyone buys duplicates.</span></div>
+      <div class="card"><h3>Expiry &amp; Bill Alerts</h3><span>Timely reminders for groceries, rent, utilities, and shared subscriptions.</span></div>
+      <div class="card"><h3>Fair Cost Splitting</h3><span>Split household expenses transparently across roommates and family members.</span></div>
+    </div>
+  </main>
+</body>
+</html>
