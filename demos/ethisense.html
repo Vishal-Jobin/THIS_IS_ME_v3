@@ -3,121 +3,163 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EthiSense — Documents for Decisions</title>
+<link rel="stylesheet" href="ethisense.css">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,sans-serif;background:#eee9dd;color:#1c1917;min-height:100vh}
-  header{background:#faf8f3;border-bottom:1px solid #d6d0c4;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-  .brand{font-family:Georgia,serif;font-size:20px;font-weight:700;letter-spacing:-.02em}
-  nav{display:flex;gap:8px;flex-wrap:wrap}
-  nav button{border:1px solid #d6d0c4;background:transparent;padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;color:#57534e;transition:.2s}
-  nav button.active,nav button:hover{background:#1c1917;color:#faf8f3;border-color:#1c1917}
-  main{max-width:960px;margin:36px auto;padding:0 24px}
-  .view{display:none}.view.active{display:block}
-  .hero{background:#faf8f3;border:1px solid #d6d0c4;border-radius:18px;padding:38px;margin-bottom:24px}
-  .badge{display:inline-block;font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#78716c;border:1px solid #d6d0c4;padding:5px 10px;border-radius:999px;margin-bottom:16px}
-  h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,50px);letter-spacing:-.03em;margin-bottom:12px}
-  .lead{color:#57534e;font-size:16px;line-height:1.65;max-width:640px;margin-bottom:24px}
-  .btn-primary{background:#1c1917;color:#faf8f3;border:0;padding:11px 20px;border-radius:10px;font-size:14px;cursor:pointer}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-  .card{background:#faf8f3;border:1px solid #d6d0c4;border-radius:14px;padding:22px}
-  .card h3{font-family:Georgia,serif;font-size:18px;margin-bottom:8px}
-  .card p{font-size:13px;color:#57534e;line-height:1.55}
-  textarea,input{width:100%;padding:12px;border:1px solid #d6d0c4;border-radius:10px;background:#fff;font:inherit;margin:8px 0 16px}
-  .lens-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .lens-pill{border:1px solid #d6d0c4;background:#f3efe6;padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer}
-  .lens-pill.active{background:#9a3412;color:#fff;border-color:#9a3412}
-  .output-box{background:#f3efe6;border-left:3px solid #9a3412;padding:16px;border-radius:8px;font-size:14px;line-height:1.6}
+  .view-panel{display:none}.view-panel.active{display:block}
+  .es-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);margin-bottom:18px}
+  .es-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .es-btn{border:1px solid var(--green);background:var(--green);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;font-size:13px}
+  .es-btn.ghost{background:transparent;color:var(--green)}
+  .es-field{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fbfcf9;margin:8px 0 16px;color:var(--ink)}
+  .es-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+  .es-tab{border:1px solid var(--line);background:var(--canvas);padding:7px 13px;border-radius:9px;font-size:12px;color:var(--muted)}
+  .es-tab.active{background:var(--green-soft);color:var(--green-dark);border-color:var(--sage);font-weight:700}
+  .es-box{background:var(--green-soft);border-left:3px solid var(--green);padding:15px 18px;border-radius:8px;line-height:1.65}
+  @media(max-width:860px){.sidebar{display:none}.main-area{margin-left:0}.topbar,.content-wrap{padding-left:20px;padding-right:20px}}
 </style>
 </head>
 <body>
-  <header>
-    <div class="brand">EthiSense</div>
-    <nav>
-      <button class="active" data-view="home">Home</button>
-      <button data-view="explorer">Decision Explorer</button>
-      <button data-view="lenses">Ethical Lenses</button>
-      <button data-view="journal">Local Journal</button>
+<div class="app-shell">
+  <aside class="sidebar">
+    <button class="brand" onclick="goView('home')">
+      <div class="brand-mark">E<span>S</span></div>
+      <div class="brand-copy"><strong>EthiSense</strong><small>Documents for decisions</small></div>
+    </button>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="primary-nav">
+      <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> Home</button>
+      <button class="nav-item" data-view="explore"><span class="nav-icon">✦</span> Explore decision</button>
+      <button class="nav-item" data-view="sessions"><span class="nav-icon">◫</span> Saved sessions <span class="nav-count" id="sessCount">2</span></button>
+      <button class="nav-item" data-view="documents"><span class="nav-icon">▤</span> Documents</button>
+      <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span> Settings</button>
     </nav>
-  </header>
-  <main>
-    <section id="view-home" class="view active">
-      <div class="hero">
-        <span class="badge">React + TypeScript · Local-First Privacy</span>
-        <h1>Documents for decisions.</h1>
-        <p class="lead">EthiSense helps you explore ethical decisions from multiple perspectives. Your reflections, stakeholder notes, and trade-offs stay strictly on your device.</p>
-        <button class="btn-primary" onclick="switchView('explorer')">Start a Decision Document →</button>
-      </div>
-      <div class="grid">
-        <div class="card"><h3>Consequences</h3><p>Map short- and long-term outcomes across every affected stakeholder group.</p></div>
-        <div class="card"><h3>Principles</h3><p>Test your options against duties, fairness, transparency, and consent.</p></div>
-        <div class="card"><h3>100% On-Device</h3><p>Zero cloud sync or tracking. Everything lives in your browser storage.</p></div>
-      </div>
-    </section>
+    <div class="nav-label recent-label">RECENT REFLECTIONS</div>
+    <div class="sidebar-recent">
+      <button class="recent-link" onclick="goView('sessions')">On-device AI vs cloud inference</button>
+      <button class="recent-link" onclick="goView('sessions')">Campus data retention policy</button>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="privacy-note"><span class="privacy-dot"></span><span>Data stays on your device</span></div>
+    </div>
+  </aside>
 
-    <section id="view-explorer" class="view">
-      <div class="card">
-        <h3>Decision Explorer</h3>
-        <p style="margin-bottom:14px">Describe a choice you're weighing, then switch lenses to inspect trade-offs.</p>
-        <label><strong>Decision Title</strong></label>
-        <input id="dTitle" value="Deploying on-device AI vs cloud inference for user photos">
-        <label><strong>Context & Stakeholders</strong></label>
-        <textarea id="dContext" rows="3">Users upload photos of lost items. Cloud AI is slightly more accurate, while on-device TensorFlow.js keeps photos private.</textarea>
-        <div class="lens-tabs">
-          <button class="lens-pill active" data-lens="util">Utilitarian (Outcomes)</button>
-          <button class="lens-pill" data-lens="deon">Deontological (Duties)</button>
-          <button class="lens-pill" data-lens="care">Care Ethics (Trust)</button>
+  <div class="main-area">
+    <header class="topbar">
+      <div class="breadcrumb"><span>ETHISENSE</span><i>/</i><strong id="crumbTitle">Home</strong></div>
+      <div class="topbar-right">
+        <div class="connection-pill connected"><span class="connection-indicator"></span><span>Local Workspace Ready</span></div>
+        <button class="avatar-button" title="Local Profile">VJ</button>
+      </div>
+    </header>
+
+    <div class="content-wrap">
+      <!-- HOME -->
+      <section id="view-home" class="view-panel active dashboard-page">
+        <div class="welcome-row">
+          <div>
+            <span class="eyebrow">ETHICAL REFLECTION WORKSPACE</span>
+            <h1>Think clearly before<br>you decide.</h1>
+            <p>EthiSense helps you examine complex decisions through structured ethical perspectives, stakeholder impacts, and core values—without sending your notes to any cloud server.</p>
+            <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+              <button class="es-btn" onclick="goView('explore')">New Reflection →</button>
+              <button class="es-btn ghost" onclick="goView('sessions')">Browse Saved Sessions</button>
+            </div>
+          </div>
+          <div class="welcome-orbit" aria-hidden="true">
+            <div class="orbit-ring ring-one"></div>
+            <div class="orbit-ring ring-two"></div>
+            <div class="orbit-core">⚖</div>
+          </div>
         </div>
-        <div class="output-box" id="lensOutput"></div>
-        <button class="btn-primary" style="margin-top:16px" onclick="saveDecision()">Save to Local Journal</button>
-      </div>
-    </section>
+        <div class="es-grid">
+          <div class="es-card"><h3>Ethical Perspectives</h3><p class="muted" style="margin-top:6px;line-height:1.6">Compare utilitarian outcomes, duty-based principles, and care ethics side by side.</p></div>
+          <div class="es-card"><h3>Stakeholder Mapping</h3><p class="muted" style="margin-top:6px;line-height:1.6">Identify who is affected, what could change the picture, and hidden assumptions.</p></div>
+          <div class="es-card"><h3>Local Document Vault</h3><p class="muted" style="margin-top:6px;line-height:1.6">Export reflections to Markdown, HTML, or RTF directly from your browser.</p></div>
+        </div>
+      </section>
 
-    <section id="view-lenses" class="view">
-      <div class="grid">
-        <div class="card"><h3>Utilitarian Lens</h3><p>Evaluates net benefit and harm across all stakeholders affected by the decision.</p></div>
-        <div class="card"><h3>Deontological Lens</h3><p>Focuses on universal rules, user consent, and respecting individual autonomy.</p></div>
-        <div class="card"><h3>Virtue Ethics</h3><p>Asks what a conscientious, trustworthy builder would do in this situation.</p></div>
-        <div class="card"><h3>Care & Trust</h3><p>Prioritizes protecting vulnerable users and maintaining long-term relationships.</p></div>
-      </div>
-    </section>
+      <!-- EXPLORE -->
+      <section id="view-explore" class="view-panel">
+        <div class="page-intro">
+          <span class="eyebrow">NEW REFLECTION</span>
+          <h1>Explore a decision</h1>
+          <p>Frame the situation neutrally, then inspect how different ethical lenses interpret the trade-offs.</p>
+        </div>
+        <div class="es-card">
+          <label><strong>Decision or Dilemma</strong></label>
+          <input id="esDecision" class="es-field" value="Should a campus lost-and-found app run AI photo recognition locally or in the cloud?">
+          <label><strong>Affected People & Context</strong></label>
+          <textarea id="esAffected" class="es-field" rows="3">Students uploading photos of personal belongings; local TensorFlow.js preserves privacy while cloud models offer slightly higher accuracy.</textarea>
+          <div class="es-tabs">
+            <button class="es-tab active" data-lens="perspectives">Ethical Perspectives</button>
+            <button class="es-tab" data-lens="stakeholders">People & Effects</button>
+            <button class="es-tab" data-lens="values">Values Check</button>
+          </div>
+          <div class="es-box" id="esAnalysisBox"></div>
+          <div style="margin-top:16px"><button class="es-btn" onclick="saveEsSession()">Save Reflection Locally</button></div>
+        </div>
+      </section>
 
-    <section id="view-journal" class="view">
-      <div class="card">
-        <h3>Saved Local Decisions</h3>
-        <p style="margin-bottom:14px">Stored locally in your browser—never sent to any server.</p>
-        <div id="journalList" class="grid"></div>
-      </div>
-    </section>
-  </main>
+      <!-- SESSIONS -->
+      <section id="view-sessions" class="view-panel">
+        <div class="page-intro"><span class="eyebrow">ARCHIVE</span><h1>Saved sessions</h1><p>All reflections stored locally in your browser.</p></div>
+        <div id="esSessionsGrid" class="es-grid"></div>
+      </section>
+
+      <!-- DOCUMENTS -->
+      <section id="view-documents" class="view-panel">
+        <div class="page-intro"><span class="eyebrow">EXPORT & VAULT</span><h1>Documents</h1><p>Generate structured Markdown or HTML decision briefs from your local reflections.</p></div>
+        <div class="es-card"><h3>Document Vault</h3><p style="margin:8px 0 16px;color:var(--muted)">Ready to export reflections as clean, portable documents.</p><button class="es-btn" onclick="goView('explore')">Create Document</button></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="view-settings" class="view-panel">
+        <div class="page-intro"><span class="eyebrow">CONFIGURATION</span><h1>Settings</h1><p>Local-first storage and model endpoint preferences.</p></div>
+        <div class="es-card">
+          <label><strong>Local Endpoint (LM Studio / Ollama)</strong></label>
+          <input class="es-field" value="http://localhost:1234/v1" readonly>
+          <p style="color:var(--muted);font-size:12px">Privacy mode is locked ON — no telemetry leaves your browser.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
 <script>
-  const lensText = {
-    util: 'Net Outcome: On-device processing eliminates server data-breach risk for all users while still delivering fast object recognition.',
-    deon: 'Duty & Consent: Users should not have personal photos transmitted to third-party servers without explicit necessity.',
-    care: 'Trust & Care: Keeping sensitive images local builds immediate user confidence and protects privacy by default.'
+  const views = {home:'Home', explore:'Explore decision', sessions:'Saved sessions', documents:'Documents', settings:'Settings'};
+  const lenses = {
+    perspectives: 'Utilitarian view: Local inference protects every student’s photos from third-party exposure. Duty view: Respects user consent by avoiding unnecessary data transmission.',
+    stakeholders: 'Primary stakeholders: Students reporting lost items, finders, and campus moderators. Local processing removes server breach liability.',
+    values: 'Core values aligned: Privacy, Consent, Harm Reduction, and Transparency.'
   };
-  function switchView(id){
-    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-    document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.view===id));
+  let saved = [
+    {title:'On-device AI vs cloud inference', date:'Dec 2026', note:'Selected local TensorFlow.js to keep user photos on-device.'},
+    {title:'Campus data retention policy', date:'Nov 2026', note:'Set automatic 30-day expiry for resolved incident records.'}
+  ];
+  function goView(id){
+    document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.view===id));
     document.getElementById('view-'+id).classList.add('active');
-    if(id==='journal') renderJournal();
+    document.getElementById('crumbTitle').textContent = views[id] || 'Home';
+    if(id==='sessions') renderSessions();
   }
-  document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
-  document.querySelectorAll('.lens-pill').forEach(p=>p.addEventListener('click',()=>{
-    document.querySelectorAll('.lens-pill').forEach(x=>x.classList.remove('active'));
-    p.classList.add('active');
-    document.getElementById('lensOutput').textContent = lensText[p.dataset.lens];
+  document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>goView(b.dataset.view)));
+  document.querySelectorAll('.es-tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.es-tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('esAnalysisBox').textContent = lenses[t.dataset.lens];
   }));
-  document.getElementById('lensOutput').textContent = lensText.util;
-  function saveDecision(){
-    const list = JSON.parse(localStorage.getItem('ethisense-docs')||'[]');
-    list.unshift({title:document.getElementById('dTitle').value, date:new Date().toLocaleDateString()});
-    localStorage.setItem('ethisense-docs', JSON.stringify(list));
-    switchView('journal');
+  document.getElementById('esAnalysisBox').textContent = lenses.perspectives;
+  function renderSessions(){
+    document.getElementById('sessCount').textContent = saved.length;
+    document.getElementById('esSessionsGrid').innerHTML = saved.map(s=>`<div class="es-card"><h3>${s.title}</h3><p style="color:var(--muted);font-size:12px;margin:6px 0">${s.date}</p><p style="font-size:13px;line-height:1.5">${s.note}</p></div>`).join('');
   }
-  function renderJournal(){
-    const list = JSON.parse(localStorage.getItem('ethisense-docs')||'[{"title":"On-device AI vs Cloud Inference","date":"Today"}]');
-    document.getElementById('journalList').innerHTML = list.map(d=>`<div class="card"><h3>${d.title}</h3><p>Saved locally · ${d.date}</p></div>`).join('');
+  function saveEsSession(){
+    const t = document.getElementById('esDecision').value.trim();
+    if(!t) return;
+    saved.unshift({title:t, date:'Just now', note:document.getElementById('esAffected').value.trim()});
+    goView('sessions');
   }
+  renderSessions();
 </script>
 </body>
 </html>
