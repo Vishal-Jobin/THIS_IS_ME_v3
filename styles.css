@@ -3269,3 +3269,10 @@ html.route-enter--home .transition-curtain{clip-path:inset(0);animation:ip-home-
 .contact-stair-title .cs-2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;-webkit-text-stroke:0;color:var(--ink);opacity:.85;animation:csSpring .95s cubic-bezier(.34,1.56,.64,1) .12s backwards}
 .contact-stair-title .cs-3{background:linear-gradient(95deg,#f59e0b,#f0372d,#ec4899);background-size:180% auto;-webkit-background-clip:text;color:transparent;animation:csSpring .95s cubic-bezier(.34,1.56,.64,1) .24s backwards, shShimmer 5s linear infinite}
 @keyframes csSpring{from{transform:translateY(52px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+
+/* Thailand Dual-City Switcher & Enhanced 3D Globe Polish */
+.dest-city-switch{display:inline-flex;gap:6px;padding:5px;border-radius:999px;background:rgba(13,21,38,.72);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);margin:14px 0 8px}
+.city-pill{border:0;background:transparent;color:#cbd5e1;padding:7px 16px;border-radius:999px;font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em;cursor:pointer;transition:background .25s,color .25s}
+.city-pill.active{background:#dcff59;color:#111923;font-weight:700}
+.atlas-destination-list{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:820px){.atlas-destination-list{grid-template-columns:repeat(2,minmax(0,1fr))}}

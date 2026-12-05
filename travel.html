@@ -22,17 +22,15 @@
   </h1>
   <p class="travel-hero-sub">Places change your point of view. Rotate the 3D globe, lock onto a pin, and explore the field notes attached to each coordinate.</p>
 </div>
-<section class="globe-stage reveal" id="globeStage" aria-label="Interactive rotating 3D globe"><div class="globe-meta"><span><i class="live-mark">Globe online</i> / Interactive atlas</span><span>Drag to rotate · Select a destination</span></div><canvas class="globe-canvas" id="globeCanvas" aria-label="Drag the globe to rotate it" role="img"></canvas><div class="globe-halo"></div><div class="globe-pins" id="globePins"><button class="location-pin" data-id="kochi" aria-label="Explore Kochi, India"><span>Kochi, IN ↗</span></button><button class="location-pin" data-id="singapore" aria-label="Explore Singapore"><span>Singapore ↗</span></button><button class="location-pin" data-id="kuala-lumpur" aria-label="Explore Kuala Lumpur, Malaysia"><span>Kuala Lumpur ↗</span></button><button class="location-pin" data-id="bangkok" aria-label="Explore Bangkok, Thailand"><span>Bangkok ↗</span></button><button class="location-pin" data-id="kuwait" aria-label="Explore Kuwait City, Kuwait"><span>Kuwait City ↗</span></button><button class="location-pin" data-id="tokyo" aria-label="Explore Tokyo, Japan"><span>Tokyo ↗</span></button><button class="location-pin" data-id="london" aria-label="Explore London, United Kingdom"><span>London ↗</span></button></div><div class="globe-center-label"><div class="tiny">One planet / endless perspective</div><h3>Where to next?</h3></div><div class="globe-instruction"><b>↔</b><span>Move the world<br>to change your view</span></div><div class="globe-coordinates">Lat / long<br><strong id="globeCoords">09° 56′ N — 76° 16′ E</strong></div></section>
+<section class="globe-stage reveal" id="globeStage" aria-label="Interactive rotating 3D globe"><div class="globe-meta"><span><i class="live-mark">Globe online</i> / Interactive atlas</span><span>Drag to rotate · Hover rail to focus · Click pin to fly</span></div><canvas class="globe-canvas" id="globeCanvas" aria-label="Drag the globe to rotate it" role="img"></canvas><div class="globe-halo"></div><div class="globe-pins" id="globePins"><button class="location-pin" data-id="india" aria-label="Explore India"><span>India · Kochi ↗</span></button><button class="location-pin" data-id="thailand" aria-label="Explore Thailand — Bangkok &amp; Pattaya"><span>Thailand · Bangkok &amp; Pattaya ↗</span></button><button class="location-pin" data-id="kuwait" aria-label="Explore Kuwait"><span>Kuwait · Kuwait City ↗</span></button><button class="location-pin" data-id="malaysia" aria-label="Explore Malaysia"><span>Malaysia · Kuala Lumpur ↗</span></button><button class="location-pin" data-id="singapore" aria-label="Explore Singapore"><span>Singapore ↗</span></button></div><div class="globe-center-label"><div class="tiny">05 countries / endless perspective</div><h3>Where to next?</h3></div><div class="globe-instruction"><b>↔</b><span>Move the world<br>to change your view</span></div><div class="globe-coordinates">Lat / long<br><strong id="globeCoords">09° 56′ N — 76° 16′ E</strong></div></section>
 <div class="atlas-destination-rail" aria-label="Choose a destination directly">
-  <div class="atlas-rail-label"><span>DESTINATION INDEX</span><b>07 LOCATIONS / TAP TO OPEN</b></div>
+  <div class="atlas-rail-label"><span>DESTINATION INDEX</span><b>05 COUNTRIES / TAP TO FLY</b></div>
   <div class="atlas-destination-list">
-    <button type="button" data-destination-shortcut="kochi"><i>01</i><span>Kerala</span><small>India</small><b>↗</b></button>
-    <button type="button" data-destination-shortcut="singapore"><i>02</i><span>Singapore</span><small>Singapore</small><b>↗</b></button>
-    <button type="button" data-destination-shortcut="kuala-lumpur"><i>03</i><span>Kuala Lumpur</span><small>Malaysia</small><b>↗</b></button>
-    <button type="button" data-destination-shortcut="bangkok"><i>04</i><span>Bangkok</span><small>Thailand</small><b>↗</b></button>
-    <button type="button" data-destination-shortcut="kuwait"><i>05</i><span>Kuwait City</span><small>Kuwait</small><b>↗</b></button>
-    <button type="button" data-destination-shortcut="tokyo"><i>06</i><span>Tokyo</span><small>Japan</small><b>↗</b></button>
-    <button type="button" data-destination-shortcut="london"><i>07</i><span>London</span><small>United Kingdom</small><b>↗</b></button>
+    <button type="button" data-destination-shortcut="india"><i>01</i><span>Kerala</span><small>India</small><b>↗</b></button>
+    <button type="button" data-destination-shortcut="thailand"><i>02</i><span>Bangkok &amp; Pattaya</span><small>Thailand</small><b>↗</b></button>
+    <button type="button" data-destination-shortcut="kuwait"><i>03</i><span>Kuwait City</span><small>Kuwait</small><b>↗</b></button>
+    <button type="button" data-destination-shortcut="malaysia"><i>04</i><span>Kuala Lumpur</span><small>Malaysia</small><b>↗</b></button>
+    <button type="button" data-destination-shortcut="singapore"><i>05</i><span>Singapore</span><small>Singapore</small><b>↗</b></button>
   </div>
 </div>
 <p class="globe-note">Atlas prototype / Replace illustrative destination photos and stories with your own travel records.</p>
@@ -47,6 +45,7 @@
     <div class="destination-content">
       <div class="dest-index" id="destIndex">Field note / 001 / India</div>
       <h2 class="destination-name" id="destName">Kerala<span>India.</span></h2>
+      <div class="dest-city-switch" id="destCitySwitch" style="display:none" role="group" aria-label="Choose city in Thailand"></div>
       <p class="destination-subtitle" id="destSubtitle"></p>
     </div>
   </div>

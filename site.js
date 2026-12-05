@@ -975,15 +975,23 @@
   const globeStage = $('#globeStage');
   const destinationView = $('#destinationView');
   const travelIntroTopline = $('.page-wrap > .page-topline');
-  const travelIntroHeading = $('.travel-heading');
+  const travelIntroHeading = $('.travel-hero-pro');
   const PLACES = {
-    kochi:{name:'Kochi',country:'India',coords:'09° 56′ N — 76° 16′ E',lat:'09° 56′ N',lon:'76° 16′ E',mood:'Coastal',subtitle:'Salt air, layered histories, and the feeling that a familiar place still has something to show you.',storyTitle:'A familiar place can still surprise you.',story:'Use this page for the textures and moments you want to keep: a waterfront walk, a favourite meal, the light just before rain, a conversation that changed your plans. Replace this draft with your real memory.',highlights:[['Coastline','photo-1500530855697-b586d89ba3ee'],['Street textures','photo-1518005020951-eccb494ad742'],['Architecture','photo-1511818966892-d7d671e672a2'],['Golden hour','photo-1519608487953-e999c86e7455']]},
-    singapore:{name:'Singapore',country:'Singapore',coords:'01° 17′ N — 103° 51′ E',lat:'01° 17′ N',lon:'103° 51′ E',mood:'Urban',subtitle:'A city that feels future-facing, threaded with everyday rituals and precise little details.',storyTitle:'Tomorrow, with a human pulse.',story:'Add your Singapore chapter here: neighbourhoods explored, late-night food, architecture, transit, green spaces, and the moment you knew you would remember this place.',highlights:[['City / after dark','photo-1525625293386-3f8f99389edd'],['Modern lines','photo-1480714378408-67cf0d13bc1b'],['Green spaces','photo-1518005020951-eccb494ad742'],['Street scenes','photo-1519608487953-e999c86e7455']]},
-    'kuala-lumpur':{name:'Kuala Lumpur',country:'Malaysia',coords:'03° 08′ N — 101° 41′ E',lat:'03° 08′ N',lon:'101° 41′ E',mood:'City layers',subtitle:'Big-city energy, with layers of texture, colour, and unexpected quiet.',storyTitle:'A city is a stack of small discoveries.',story:'Capture the neighbourhoods, architecture, local flavours, conversations, and small details that made this stop different from the one before it.',highlights:[['City lines','photo-1519501025264-65ba15a82390'],['Street colour','photo-1517248135467-4c7edcad34c4'],['Architecture','photo-1487958449943-2429e8be8625'],['Market moments','photo-1515003197210-e0cd7184f8b5']]},
-    bangkok:{name:'Bangkok',country:'Thailand',coords:'13° 45′ N — 100° 30′ E',lat:'13° 45′ N',lon:'100° 30′ E',mood:'Electric',subtitle:'A restless city of colour, movement, street life, and places that wake up after dark.',storyTitle:'Follow the sound, then look closer.',story:'Use this space to save the food, markets, temples, street scenes, and surprising quiet corners that belong to your Bangkok memory.',highlights:[['Night market','photo-1508009603885-50cf7c579365'],['Street life','photo-1506973035872-a4ec16b8e8d9'],['City light','photo-1519501025264-65ba15a82390'],['Everyday ritual','photo-1515003197210-e0cd7184f8b5']]},
-    kuwait:{name:'Kuwait City',country:'Kuwait',coords:'29° 22′ N — 47° 59′ E',lat:'29° 22′ N',lon:'47° 59′ E',mood:'Desert light',subtitle:'A distinct rhythm of warm light, long horizons, and architecture shaped by climate.',storyTitle:'Space changes the pace.',story:'Replace with what you actually did and noticed: the landscape, the architecture, the people, the feeling of arrival, and the details that made this visit yours.',highlights:[['Architecture','photo-1487958449943-2429e8be8625'],['Desert light','photo-1509316785289-025f5b846b35'],['Coastline','photo-1518837695005-2083093ee35b'],['City evening','photo-1519501025264-65ba15a82390']]},
-    tokyo:{name:'Tokyo',country:'Japan',coords:'35° 41′ N — 139° 41′ E',lat:'35° 41′ N',lon:'139° 41′ E',mood:'Neon / quiet',subtitle:'A city of fast systems, careful rituals, tiny spaces, and unexpected calm.',storyTitle:'A thousand worlds inside one grid.',story:'Keep a record of the signs, stations, side streets, design details, and everyday rituals that made Tokyo feel unlike anywhere else.',highlights:[['Neon / after dark','photo-1503899036084-c55cdd92da26'],['Quiet streets','photo-1519608487953-e999c86e7455'],['City systems','photo-1519501025264-65ba15a82390'],['Small details','photo-1518005020951-eccb494ad742']]},
-    london:{name:'London',country:'United Kingdom',coords:'51° 30′ N — 00° 08′ W',lat:'51° 30′ N',lon:'00° 08′ W',mood:'Layered',subtitle:'Old structures and new ideas sharing the same pavements, often in the same frame.',storyTitle:'History is a kind of interface.',story:'Add the details you remember: the route you walked, the galleries, signs, pubs, weather, conversations, and the contrast between the old and the new.',highlights:[['Street architecture','photo-1513635269975-59663e0ac1ad'],['City views','photo-1519501025264-65ba15a82390'],['Museum / culture','photo-1518998053901-5348d3961a04'],['Neighbourhoods','photo-1519608487953-e999c86e7455']]}
+    india:{name:'Kerala',country:'India',coords:'09° 56′ N — 76° 16′ E',lat:'09° 56′ N',lon:'76° 16′ E',mood:'Coastal',subtitle:'Salt air, backwater horizons, layered histories, and the feeling that home still has new corners to show you.',storyTitle:'A familiar place can still surprise you.',story:'From Kochi’s harbour breeze to quiet evening walks along the coast—every trip begins and returns here, carrying fresh perspective back to the work.',highlights:[['Coastline','photo-1500530855697-b586d89ba3ee'],['Street textures','photo-1518005020951-eccb494ad742'],['Architecture','photo-1511818966892-d7d671e672a2'],['Golden hour','photo-1519608487953-e999c86e7455']]},
+    thailand:{
+      name:'Bangkok & Pattaya',country:'Thailand',coords:'13° 45′ N — 100° 30′ E',lat:'13° 45′ N',lon:'100° 30′ E',mood:'Electric / Coastal',
+      subtitle:'Two contrasting rhythms in one country: Bangkok’s neon night-markets and skyline energy paired with Pattaya’s open coastal horizon.',
+      storyTitle:'Two cities, one unforgettable rhythm.',
+      story:'Switch between Bangkok and Pattaya above to explore both stops from the Thailand chapter—from late-night street food and city lights to oceanfront mornings.',
+      highlights:[['Bangkok night market','photo-1508009603885-50cf7c579365'],['Pattaya coastline','photo-1507525428034-b723cf961d3e'],['City light','photo-1519501025264-65ba15a82390'],['Street life','photo-1506973035872-a4ec16b8e8d9']],
+      cities:{
+        bangkok:{label:'Bangkok',lat:'13° 45′ N',lon:'100° 30′ E',mood:'Electric',subtitle:'A restless city of neon, canal boats, night markets, and streets that wake up after dark.',storyTitle:'Follow the sound, then look closer.',story:'Midnight markets, golden temple silhouettes, elevated skytrains, and street-level energy that never slows down.',highlights:[['Night market','photo-1508009603885-50cf7c579365'],['Street life','photo-1506973035872-a4ec16b8e8d9'],['City light','photo-1519501025264-65ba15a82390'],['Everyday ritual','photo-1515003197210-e0cd7184f8b5']]},
+        pattaya:{label:'Pattaya',lat:'12° 56′ N',lon:'100° 53′ E',mood:'Coastal Breeze',subtitle:'Salt-water mornings, curved bay horizons, and golden sunset piers along the Gulf of Thailand.',storyTitle:'Where the city opens up to the sea.',story:'A complete change of pace from Bangkok—wide beachfronts, island ferries, and warm coastal evenings by the bay.',highlights:[['Gulf coastline','photo-1507525428034-b723cf961d3e'],['Sunset bay','photo-1500530855697-b586d89ba3ee'],['Island horizon','photo-1518837695005-2083093ee35b'],['Evening lights','photo-1519608487953-e999c86e7455']]}
+      }
+    },
+    kuwait:{name:'Kuwait City',country:'Kuwait',coords:'29° 22′ N — 47° 59′ E',lat:'29° 22′ N',lon:'47° 59′ E',mood:'Desert light',subtitle:'A distinct rhythm of warm desert light, long Gulf horizons, and sculptural modern architecture.',storyTitle:'Space changes the pace.',story:'Wide coastal corniche evenings, iconic towers against amber skies, and a calm sense of scale shaped by the desert and sea.',highlights:[['Architecture','photo-1487958449943-2429e8be8625'],['Desert light','photo-1509316785289-025f5b846b35'],['Coastline','photo-1518837695005-2083093ee35b'],['City evening','photo-1519501025264-65ba15a82390']]},
+    malaysia:{name:'Kuala Lumpur',country:'Malaysia',coords:'03° 08′ N — 101° 41′ E',lat:'03° 08′ N',lon:'101° 41′ E',mood:'City layers',subtitle:'Towering steel skylines meeting tropical rain, vibrant night streets, and rich cultural layers.',storyTitle:'A city is a stack of small discoveries.',story:'Glass towers rising above lush green hills, evening food streets, and the contrast of heritage shophouses with modern transit.',highlights:[['City lines','photo-1519501025264-65ba15a82390'],['Street colour','photo-1517248135467-4c7edcad34c4'],['Architecture','photo-1487958449943-2429e8be8625'],['Market moments','photo-1515003197210-e0cd7184f8b5']]},
+    singapore:{name:'Singapore',country:'Singapore',coords:'01° 17′ N — 103° 51′ E',lat:'01° 17′ N',lon:'103° 51′ E',mood:'Urban Garden',subtitle:'A future-facing island city where precision engineering, lush vertical gardens, and hawker culture coexist.',storyTitle:'Tomorrow, with a human pulse.',story:'Effortless transit, illuminated supertrees after dusk, waterfront promenades, and meticulous design in every public space.',highlights:[['City / after dark','photo-1525625293386-3f8f99389edd'],['Modern lines','photo-1480714378408-67cf0d13bc1b'],['Green spaces','photo-1518005020951-eccb494ad742'],['Street scenes','photo-1519608487953-e999c86e7455']]}
   };
   let activePlace = null, flightTimer = null, notesTimer = null;
   function makeEarthTexture() {
@@ -1001,7 +1009,7 @@
       const r = globeCanvas.getBoundingClientRect(); const dpr = Math.min(window.devicePixelRatio || 1, 2); globeCanvas.width = Math.max(1, r.width*dpr); globeCanvas.height = Math.max(1,r.height*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
       const w=r.width,h=r.height,cx=w*.5,cy=h*.5,rad=Math.min(w,h)*.36;ctx.clearRect(0,0,w,h);const grd=ctx.createRadialGradient(cx-rad*.3,cy-rad*.35,rad*.04,cx,cy,rad*1.12);grd.addColorStop(0,'#4c8b9b');grd.addColorStop(.56,'#183c5d');grd.addColorStop(1,'#081320');ctx.fillStyle=grd;ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.fill();ctx.save();ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.clip();ctx.strokeStyle='#9ecfff35';for(let i=-3;i<=3;i++){ctx.beginPath();ctx.ellipse(cx,cy,rad,Math.max(3,rad*Math.cos(i*.25)),0,0,Math.PI*2);ctx.stroke()}for(let i=-3;i<=3;i++){ctx.beginPath();ctx.ellipse(cx,cy,Math.max(3,rad*Math.cos(i*.25)),rad,0,0,Math.PI*2);ctx.stroke()}ctx.fillStyle='#51bfad';[[cx-rad*.46,cy-rad*.26,rad*.19,rad*.3],[cx+rad*.2,cy-rad*.18,rad*.38,rad*.22],[cx+rad*.08,cy+rad*.2,rad*.14,rad*.25],[cx+rad*.44,cy+rad*.4,rad*.17,rad*.13]].forEach(([x,y,rx,ry])=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,-.3,0,Math.PI*2);ctx.fill()});ctx.restore();ctx.strokeStyle='#b0deff80';ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.stroke();
       // Static fallback pin positions remain functional even when WebGL/CDN is not available.
-      const positions={kochi:[.62,.62],singapore:[.68,.66],'kuala-lumpur':[.66,.62],bangkok:[.65,.54],kuwait:[.56,.48],tokyo:[.77,.42],london:[.38,.36]};
+      const positions={india:[.58,.60],thailand:[.67,.56],kuwait:[.50,.48],malaysia:[.68,.63],singapore:[.70,.66]};
       // The fallback canvas is inset inside the stage. Convert its coordinates into the full-stage pin layer so the dots stay attached to the drawn globe on mobile as well as desktop.
       const stageRect=globeStage.getBoundingClientRect(), canvasRect=globeCanvas.getBoundingClientRect();
       const offsetX=canvasRect.left-stageRect.left, offsetY=canvasRect.top-stageRect.top;
@@ -1018,19 +1026,42 @@
       const root = new THREE.Group(); scene.add(root);
       const texture = new THREE.CanvasTexture(makeEarthTexture()); texture.colorSpace = THREE.SRGBColorSpace;
       const earth = new THREE.Mesh(new THREE.SphereGeometry(1.36,96,96), new THREE.MeshPhongMaterial({map:texture,shininess:12,specular:new THREE.Color('#709fda')})); root.add(earth);
-      root.add(new THREE.Mesh(new THREE.SphereGeometry(1.371,48,48),new THREE.MeshBasicMaterial({color:0x8bb8ff,wireframe:true,transparent:true,opacity:.05})));
-      root.add(new THREE.Mesh(new THREE.SphereGeometry(1.42,48,48),new THREE.MeshBasicMaterial({color:0x2d54f5,transparent:true,opacity:.075,side:THREE.BackSide})));
-      scene.add(new THREE.AmbientLight(0x89a6dc,1.15)); const key=new THREE.DirectionalLight(0xd9f3ff,2.35);key.position.set(4,3,5);scene.add(key);const rim=new THREE.PointLight(0x495cff,3.6,20);rim.position.set(-4,1,-3);scene.add(rim);
-      const coords={kochi:[9.93,76.26],singapore:[1.35,103.82],'kuala-lumpur':[3.14,101.69],bangkok:[13.75,100.5],kuwait:[29.37,47.98],tokyo:[35.68,139.69],london:[51.51,-.13]};
+      root.add(new THREE.Mesh(new THREE.SphereGeometry(1.372,48,48),new THREE.MeshBasicMaterial({color:0x68d8ff,wireframe:true,transparent:true,opacity:.065})));
+      root.add(new THREE.Mesh(new THREE.SphereGeometry(1.44,48,48),new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:.11,side:THREE.BackSide})));
+      root.add(new THREE.Mesh(new THREE.SphereGeometry(1.51,48,48),new THREE.MeshBasicMaterial({color:0x22c55e,transparent:true,opacity:.045,side:THREE.BackSide})));
+      const starGeo=new THREE.BufferGeometry(),starPos=[];for(let i=0;i<420;i++){const r=6+Math.random()*8,th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);starPos.push(r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph),r*Math.sin(ph)*Math.sin(th));}starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xbce3ff,size:.032,transparent:true,opacity:.75})));
+      scene.add(new THREE.AmbientLight(0x89a6dc,1.2)); const key=new THREE.DirectionalLight(0xd9f3ff,2.45);key.position.set(4,3,5);scene.add(key);const rim=new THREE.PointLight(0x38bdf8,4.2,22);rim.position.set(-4,1,-3);scene.add(rim);
+      const coords={india:[9.93,76.26],thailand:[13.75,100.5],kuwait:[29.37,47.98],malaysia:[3.14,101.69],singapore:[1.35,103.82]};
       const project=(lat,lon,r=1.39)=>{const phi=(90-lat)*Math.PI/180,theta=(lon+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(theta),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(theta));};
-      const pinObjs={}; Object.entries(coords).forEach(([id,c])=>{const group=new THREE.Group(),point=project(c[0],c[1]);group.position.copy(point);root.add(group);pinObjs[id]=group;});
-      let autoRotate=true,dragging=false,targetX=0,targetY=-.5,downX=0,downY=0,dragDistance=0;root.rotation.y=targetY;
+      const pinObjs={},beaconRings=[];
+      Object.entries(coords).forEach(([id,c],idx)=>{
+        const group=new THREE.Group(),point=project(c[0],c[1]);group.position.copy(point);root.add(group);pinObjs[id]=group;
+        const n=point.clone().normalize();
+        const beacon=new THREE.Mesh(new THREE.RingGeometry(.022,.038,24),new THREE.MeshBasicMaterial({color:0xdcff59,side:THREE.DoubleSide,transparent:true,opacity:.9}));
+        beacon.position.copy(point);beacon.lookAt(point.clone().multiplyScalar(2));beacon.userData={phase:idx*1.1};root.add(beacon);beaconRings.push(beacon);
+        const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,.12,8),new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:.7}));
+        pillar.position.copy(point.clone().add(n.clone().multiplyScalar(.06)));pillar.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),n);root.add(pillar);
+      });
+      const arcPairs=[['india','thailand'],['thailand','malaysia'],['malaysia','singapore'],['india','kuwait']];
+      const arcPulses=[];
+      arcPairs.forEach(([a,b],idx)=>{
+        const p1=project(coords[a][0],coords[a][1],1.37),p2=project(coords[b][0],coords[b][1],1.37);
+        const mid=p1.clone().add(p2).multiplyScalar(.5).normalize().multiplyScalar(1.37+p1.distanceTo(p2)*.38);
+        const curve=new THREE.QuadraticBezierCurve3(p1,mid,p2);
+        const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,40,.0055,8,false),new THREE.MeshBasicMaterial({color:0x55f2c8,transparent:true,opacity:.55}));
+        root.add(tube);
+        const pulse=new THREE.Mesh(new THREE.SphereGeometry(.018,12,12),new THREE.MeshBasicMaterial({color:0xdcff59}));
+        root.add(pulse);arcPulses.push({curve,pulse,offset:idx*.24});
+      });
+      let autoRotate=true,dragging=false,targetX=.2,targetY=-2.9,downX=0,downY=0,dragDistance=0;root.rotation.y=targetY;root.rotation.x=targetX;
+      $$('[data-destination-shortcut]').forEach(btn=>btn.addEventListener('mouseenter',()=>{const c=coords[btn.dataset.destinationShortcut];if(!c||dragging)return;autoRotate=false;targetX=Math.max(-.9,Math.min(.9,(c[0]-12)*.015));targetY=-(c[1]+90)*Math.PI/180;}));
+      $$('[data-destination-shortcut]').forEach(btn=>btn.addEventListener('mouseleave',()=>{if(!dragging)autoRotate=true;}));
       const resize=()=>{const rect=globeStage.getBoundingClientRect();renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/Math.max(1,rect.height);camera.position.z=innerWidth<640?4.8:4.25;camera.updateProjectionMatrix();};resize();window.addEventListener('resize',resize);
       globeCanvas.addEventListener('pointerdown',e=>{dragging=true;autoRotate=false;downX=e.clientX;downY=e.clientY;dragDistance=0;globeCanvas.setPointerCapture(e.pointerId);});
-      globeCanvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-downX,dy=e.clientY-downY;dragDistance+=Math.abs(dx)+Math.abs(dy);targetY+=dx*.0055;targetX=Math.max(-1.1,Math.min(1.1,targetX+dy*.004));downX=e.clientX;downY=e.clientY;});
+      globeCanvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-downX,dy=e.clientY-downY;dragDistance+=Math.abs(dx)+Math.abs(dy);targetY+=dx*.0065;targetX=Math.max(-1.1,Math.min(1.1,targetX+dy*.0045));downX=e.clientX;downY=e.clientY;});
       globeCanvas.addEventListener('pointerup',()=>{dragging=false;window.setTimeout(()=>{if(!dragging)autoRotate=true;},1400);});globeCanvas.addEventListener('pointercancel',()=>{dragging=false;autoRotate=true;});
       const vector=new THREE.Vector3();
-      const animate=()=>{if(!document.body.isConnected){renderer.dispose();return;}requestAnimationFrame(animate);if(autoRotate&&!dragging)targetY+=.0011;root.rotation.y+=(targetY-root.rotation.y)*.065;root.rotation.x+=(targetX-root.rotation.x)*.065;root.rotation.z=Math.sin(performance.now()*.00016)*.012;Object.entries(pinObjs).forEach(([id,obj])=>{const world=obj.getWorldPosition(vector);const btn=$(`.location-pin[data-id="${id}"]`);if(!btn)return;const v=world.clone().project(camera);const front=world.z>0;const left=(v.x+1)/2*globeStage.clientWidth,top=(1-v.y)/2*globeStage.clientHeight;const inside=left>10&&left<globeStage.clientWidth-10&&top>35&&top<globeStage.clientHeight-25;btn.style.left=`${left}px`;btn.style.top=`${top}px`;btn.style.opacity=front&&inside?'1':'0';btn.style.pointerEvents=front&&inside?'auto':'none';});renderer.render(scene,camera);};animate();
+      const animate=()=>{if(!document.body.isConnected){renderer.dispose();return;}requestAnimationFrame(animate);const t=performance.now()*.001;if(autoRotate&&!dragging)targetY+=.0014;root.rotation.y+=(targetY-root.rotation.y)*.075;root.rotation.x+=(targetX-root.rotation.x)*.075;root.rotation.z=Math.sin(t*.16)*.015;beaconRings.forEach(b=>{const s=1+Math.sin(t*3+b.userData.phase)*.35;b.scale.set(s,s,1);b.material.opacity=.55+Math.sin(t*3+b.userData.phase)*.35;});arcPulses.forEach(ap=>{const u=(t*.28+ap.offset)%1;ap.pulse.position.copy(ap.curve.getPoint(u));});Object.entries(pinObjs).forEach(([id,obj])=>{const world=obj.getWorldPosition(vector);const btn=$(`.location-pin[data-id="${id}"]`);if(!btn)return;const v=world.clone().project(camera);const front=world.z>0;const left=(v.x+1)/2*globeStage.clientWidth,top=(1-v.y)/2*globeStage.clientHeight;const inside=left>10&&left<globeStage.clientWidth-10&&top>35&&top<globeStage.clientHeight-25;btn.style.left=`${left}px`;btn.style.top=`${top}px`;btn.style.opacity=front&&inside?'1':'0';btn.style.pointerEvents=front&&inside?'auto':'none';});renderer.render(scene,camera);};animate();
     } catch(err) { console.warn('Globe fallback activated:', err); globeCanvas.style.display='none'; globeStage.classList.add('globe-fallback'); fallbackGlobe(); }
   }
   let travelLightbox = null, lightboxPhotos = [], lightboxIndex = 0, lightboxPlace = '';
@@ -1074,7 +1105,7 @@
       {at:.40, key:'cruise', label:'Cruising / tracing the route to your next stop'},
       {at:.78, key:'arrival', label:'Descent / the destination is coming into view'}
     ];
-    const coords = {kochi:'09° 56′ N / 76° 16′ E',singapore:'01° 21′ N / 103° 49′ E','kuala-lumpur':'03° 08′ N / 101° 41′ E',bangkok:'13° 45′ N / 100° 30′ E',kuwait:'29° 22′ N / 47° 59′ E',tokyo:'35° 40′ N / 139° 42′ E',london:'51° 30′ N / 00° 07′ W'};
+    const coords = {india:'09° 56′ N / 76° 16′ E',thailand:'13° 45′ N / 100° 30′ E',kuwait:'29° 22′ N / 47° 59′ E',malaysia:'03° 08′ N / 101° 41′ E',singapore:'01° 21′ N / 103° 49′ E'};
     $('#flightRouteTop').textContent = `Flight plan / ${p.name} · ${p.country}`;
     $('#flightPlace').textContent = `${p.name}.`;
     $('#flightBottomLabel').textContent = phases[0].label;
@@ -1118,26 +1149,38 @@
     if (travelIntroHeading) travelIntroHeading.style.display='none';
     $('.globe-note')?.setAttribute('hidden','');
     destinationView.classList.add('active');
-    $('#destIndex').textContent=`Field note / ${String(Object.keys(PLACES).indexOf(id)+1).padStart(3,'0')} / ${p.country.toUpperCase()}`;$('#destName').innerHTML=`${p.name.toUpperCase()}<span>${p.country.toUpperCase()}.</span>`;$('#destSubtitle').textContent=p.subtitle;$('#destLat').textContent=p.lat;$('#destLon').textContent=p.lon;$('#destCount').textContent=`${String(Object.keys(PLACES).indexOf(id)+1).padStart(2,'0')} / ${String(Object.keys(PLACES).length).padStart(2,'0')}`;$('#destMood').textContent=p.mood;$('#destStoryTitle').textContent=p.storyTitle;$('#destStory').textContent=p.story;$('#destGalleryCount').textContent=`${String(p.highlights.length).padStart(2,'0')} frames / illustrative`;$('#destinationHero').style.setProperty('--dest-image',`url(https://images.unsplash.com/${p.highlights[0][1]}?auto=format&fit=crop&w=2200&q=88)`);
-    $('#destGallery').innerHTML=p.highlights.map(([caption,idPhoto],i)=>`<figure class="dest-photo" data-photo-index="${i+1}" tabindex="0"><img loading="lazy" src="https://images.unsplash.com/${idPhoto}?auto=format&fit=crop&w=${i===0?1200:900}&q=82" alt="Illustrative travel image for ${p.name}: ${caption}"><span class="dest-photo-stamp">FRAME / ${String(i+1).padStart(2,'0')}</span><figcaption>${caption}<span>↗</span></figcaption><span class="dest-photo-flare" aria-hidden="true"></span></figure>`).join('');
-    const photos = $$('.dest-photo', $('#destGallery'));
-    if (reducedMotion || !('IntersectionObserver' in window)) photos.forEach(photo => photo.classList.add('photo-in'));
-    else {
-      const photoObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('photo-in'); photoObserver.unobserve(entry.target); } }), {threshold:.12,rootMargin:'0px 0px -6% 0px'});
-      photos.forEach((photo,i) => { photo.style.setProperty('--photo-delay', `${i*85}ms`); photoObserver.observe(photo); });
+    const citySwitch = $('#destCitySwitch');
+    const applyView = (data, cityKey = null) => {
+      $('#destIndex').textContent=`Field note / ${String(Object.keys(PLACES).indexOf(id)+1).padStart(3,'0')} / ${p.country.toUpperCase()}`;
+      $('#destName').innerHTML=`${(cityKey ? data.label : p.name).toUpperCase()}<span>${p.country.toUpperCase()}.</span>`;
+      $('#destSubtitle').textContent=data.subtitle;$('#destLat').textContent=data.lat;$('#destLon').textContent=data.lon;
+      $('#destCount').textContent=`${String(Object.keys(PLACES).indexOf(id)+1).padStart(2,'0')} / ${String(Object.keys(PLACES).length).padStart(2,'0')}`;
+      $('#destMood').textContent=data.mood;$('#destStoryTitle').textContent=data.storyTitle;$('#destStory').textContent=data.story;
+      $('#destGalleryCount').textContent=`${String(data.highlights.length).padStart(2,'0')} frames / illustrative`;
+      $('#destinationHero').style.setProperty('--dest-image',`url(https://images.unsplash.com/${data.highlights[0][1]}?auto=format&fit=crop&w=2200&q=88)`);
+      $('#destGallery').innerHTML=data.highlights.map(([caption,idPhoto],i)=>`<figure class="dest-photo" data-photo-index="${i+1}" tabindex="0"><img loading="lazy" src="https://images.unsplash.com/${idPhoto}?auto=format&fit=crop&w=${i===0?1200:900}&q=82" alt="Illustrative travel image for ${p.name}: ${caption}"><span class="dest-photo-stamp">FRAME / ${String(i+1).padStart(2,'0')}</span><figcaption>${caption}<span>↗</span></figcaption><span class="dest-photo-flare" aria-hidden="true"></span></figure>`).join('');
+      const photos = $$('.dest-photo', $('#destGallery'));
+      photos.forEach(photo => photo.classList.add('photo-in'));
+      photos.forEach((photo, i) => {
+        const open = () => openPhotoLightbox(photos, i, cityKey ? `${data.label}, Thailand` : p.name);
+        photo.addEventListener('click', e => { if (!e.target.closest('a')) open(); });
+        photo.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      });
+    };
+    if (citySwitch && p.cities) {
+      const keys = Object.keys(p.cities);
+      citySwitch.style.display = 'inline-flex';
+      citySwitch.innerHTML = keys.map((k, idx) => `<button type="button" class="city-pill${idx===0?' active':''}" data-city="${k}">${p.cities[k].label}</button>`).join('');
+      applyView(p.cities[keys[0]], keys[0]);
+      $$('.city-pill', citySwitch).forEach(btn => btn.addEventListener('click', () => {
+        $$('.city-pill', citySwitch).forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyView(p.cities[btn.dataset.city], btn.dataset.city);
+      }));
+    } else {
+      if (citySwitch) citySwitch.style.display = 'none';
+      applyView(p);
     }
-    photos.forEach(photo => {
-      photo.addEventListener('pointermove', e => { const r=photo.getBoundingClientRect(); photo.style.setProperty('--photo-x', `${((e.clientX-r.left)/Math.max(1,r.width))*100}%`); photo.style.setProperty('--photo-y', `${((e.clientY-r.top)/Math.max(1,r.height))*100}%`); });
-      photo.addEventListener('pointerleave', () => { photo.style.setProperty('--photo-x','50%'); photo.style.setProperty('--photo-y','50%'); });
-      const image = $('img', photo); image?.addEventListener('load', () => photo.classList.add('photo-loaded'), {once:true});
-    });
-    // Photo frames open in a keyboard-accessible lightbox with previous/next navigation.
-    const lightbox = ensurePhotoLightbox();
-    photos.forEach((photo, i) => {
-      const open = () => openPhotoLightbox(photos, i, p.name);
-      photo.addEventListener('click', e => { if (!e.target.closest('a')) open(); });
-      photo.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-    });
     const notes=$('#destNotes');if(notes){try{notes.value=localStorage.getItem(`ip-travel-note-${id}`)||'';}catch(_){notes.value='';}notes.oninput=()=>{clearTimeout(notesTimer);notesTimer=setTimeout(()=>{try{localStorage.setItem(`ip-travel-note-${id}`,notes.value);}catch(_){ }},250);};}
     destinationView.scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'start'});
   }
