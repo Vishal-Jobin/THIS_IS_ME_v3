@@ -1046,8 +1046,6 @@
       const pinObjs={};
       Object.entries(coords).forEach(([id,c])=>{
         const group=new THREE.Group(),point=project(c[0],c[1]);group.position.copy(point);root.add(group);pinObjs[id]=group;
-        const dot=new THREE.Mesh(new THREE.SphereGeometry(.018,14,14),new THREE.MeshBasicMaterial({color:0xdcff59}));
-        group.add(dot);
       });
       const arcPairs=[['india','thailand'],['thailand','malaysia'],['malaysia','singapore'],['india','kuwait']];
       arcPairs.forEach(([a,b])=>{
