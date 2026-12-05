@@ -38,12 +38,9 @@
     link.classList.add('route-link');
     link.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reducedMotion || !curtain) return;
-      e.preventDefault();
-      try { soundDeck?.save(); } catch (_) {}
-      const rect = link.getBoundingClientRect();
-      const x = Math.max(0, Math.min(window.innerWidth, rect.left + rect.width / 2));
-      const y = Math.max(0, Math.min(window.innerHeight, rect.top + rect.height / 2));
       const targetKind = url.pathname.split('/').pop().replace(/\.html$/i, '').replace('index','home');
+      if (targetKind !== 'home' && targetKind !== 'about') return;
+      e.preventDefault();
       ['home','about','works','travel','achievements','contact'].forEach(k=>curtain.classList.remove(`transition-${k}`));
       curtain.classList.add(`transition-${targetKind}`);
       curtain.dataset.to = targetKind;
