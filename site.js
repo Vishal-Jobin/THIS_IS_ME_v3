@@ -1424,6 +1424,28 @@
     const stack = $('#cardDeckStack');
     if (!stack) return;
 
+    const realDeckItems = [
+      { img: 'demos/expenseguard/preview.png', tag: 'WORK · FINTECH', title: 'ExpenseGuard', sub: 'Keeping team budgets & audit trails crystal clear.' },
+      { img: 'demos/househive/preview.png', tag: 'WORK · DAILY LIVING', title: 'HouseHive', sub: 'No more duplicate groceries or forgotten utility bills.' },
+      { img: 'assets/images/groute.png', tag: 'WORK · SUSTAINABILITY', title: 'Groute', sub: 'Greener commutes, shared rides & eco rewards.' },
+      { img: 'assets/certs/ms-ai-ml.png', tag: 'SKILL+ · MICROSOFT', title: 'AI & ML Foundations', sub: 'Exploring how intelligent systems think & learn.' },
+      { img: 'assets/certs/github-copilot.png', tag: 'SKILL+ · GITHUB', title: 'GitHub Copilot & Git', sub: 'Shipping faster with clean version control & AI.' },
+      { img: 'assets/certs/data-science-dsfd.png', tag: 'SKILL+ · DATA SCIENCE', title: 'Data Science (DSFD)', sub: 'Turning raw numbers into clear decisions.' },
+      { img: 'assets/certs/java-programming.png', tag: 'SKILL+ · JAVA', title: 'Java Programming', sub: 'Object-oriented craft behind College Tracker.' },
+      { img: 'assets/certs/skill-maya.png', tag: 'SKILL+ · MILESTONE', title: 'Skill Maya', sub: 'Hands-on engineering & real-world delivery.' }
+    ].sort(() => Math.random() - 0.5);
+
+    stack.innerHTML = realDeckItems.map((item, idx) => `
+      <article class="stacked-card" data-card-idx="${idx}" data-stack-pos="${idx}">
+        <div class="stacked-card-media"><img loading="lazy" src="${item.img}" alt="${item.title}"></div>
+        <div class="stacked-card-body">
+          <span class="stacked-card-tag">${item.tag}</span>
+          <h3>${item.title}</h3>
+          <p>${item.sub}</p>
+        </div>
+      </article>
+    `).join('');
+
     let cards = Array.from(stack.querySelectorAll('.stacked-card'));
     const counter = $('#deckCounter');
     const dragHint = $('#deckDragHint');
