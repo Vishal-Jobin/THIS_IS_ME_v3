@@ -3469,3 +3469,8 @@ html.route-enter--home .transition-curtain{clip-path:inset(0);animation:ip-home-
 .route-enter--contact .transition-curtain{animation:awIrisOut .54s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes awIrisIn{from{transform:scale(.82) rotate(-3deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
 @keyframes awIrisOut{from{transform:scale(1) rotate(0deg);opacity:1}to{transform:scale(1.1) rotate(3deg);opacity:0;visibility:hidden}}
+
+/* Ensure transition curtain never blocks page when idle and globeStage is always visible */
+.transition-curtain:not(.cover){opacity:0;visibility:hidden;pointer-events:none}
+.route-enter .transition-curtain{opacity:1;visibility:visible}
+#globeStage{opacity:1!important;transform:none!important}
