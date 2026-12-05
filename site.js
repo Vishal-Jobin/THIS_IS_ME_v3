@@ -11,6 +11,9 @@
   const html = document.documentElement;
   let inboundKind = 'home';
   try { inboundKind = sessionStorage.getItem('ip-route-kind') || 'home'; } catch (_) {}
+  if (curtain && !curtain.children.length) {
+    curtain.innerHTML = '<span class="tc-bar"></span><span class="tc-bar"></span><span class="tc-bar"></span><span class="tc-bar"></span><span class="tc-bar"></span>';
+  }
   if (html.classList.contains('route-enter') && curtain) {
     ['home','about','works','travel','achievements','contact'].forEach(k=>curtain.classList.remove(`transition-${k}`));
     curtain.classList.add(`transition-${inboundKind}`);
@@ -52,7 +55,7 @@
       window.setTimeout(() => {
         try { soundDeck?.save(); } catch (_) {}
         window.location.href = url.href;
-      }, reducedMotion ? 0 : 760);
+      }, reducedMotion ? 0 : 480);
     });
   });
 
@@ -73,7 +76,7 @@
         : '<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
     }
   }
-  applyTheme(html.dataset.theme || 'light');
+  applyTheme('dark');
   themeToggle?.addEventListener('click', () => applyTheme(html.dataset.theme === 'dark' ? 'light' : 'dark'));
   $$('footer [data-year], span[data-year]:not(.work-card)').forEach(el => { el.textContent = new Date().getFullYear(); });
 
