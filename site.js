@@ -14,6 +14,7 @@
   if (html.classList.contains('route-enter') && curtain) {
     ['home','about','works','travel','achievements','contact'].forEach(k=>curtain.classList.remove(`transition-${k}`));
     curtain.classList.add(`transition-${inboundKind}`);
+    curtain.dataset.label = ({home:'HOME',about:'ABOUT',works:'WORKS',travel:'TRAVEL',achievements:'SKILLS+',contact:'CONTACT'})[inboundKind] || '';
   }
   try {
     if (sessionStorage.getItem('ip-route-enter')) {
@@ -43,6 +44,7 @@
       ['home','about','works','travel','achievements','contact'].forEach(k=>curtain.classList.remove(`transition-${k}`));
       curtain.classList.add(`transition-${targetKind}`);
       curtain.dataset.to = targetKind;
+      curtain.dataset.label = ({home:'HOME',about:'ABOUT',works:'WORKS',travel:'TRAVEL',achievements:'SKILLS+',contact:'CONTACT'})[targetKind] || '';
       html.style.setProperty('--tx', `${x}px`); html.style.setProperty('--ty', `${y}px`);
       curtain.style.setProperty('--tx', `${x}px`); curtain.style.setProperty('--ty', `${y}px`);
       try { sessionStorage.setItem('ip-route-enter', '1'); sessionStorage.setItem('ip-route-kind', targetKind); } catch (_) {}

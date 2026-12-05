@@ -3321,3 +3321,50 @@ html.route-enter--home .transition-curtain{clip-path:inset(0);animation:ip-home-
 .globe-stage:after{border-color:rgba(125,211,252,.14)!important;animation:slow-turn 70s linear infinite}
 .globe-stage .location-pin:before{width:7px;height:7px;border-width:1.5px;border-color:#dcff59;background:#dcff59;box-shadow:0 0 0 4px rgba(220,255,89,.16),0 0 14px rgba(220,255,89,.6)}
 .globe-stage .location-pin span{background:rgba(10,17,31,.82);border-color:rgba(148,197,255,.28);color:#f1f5f9;font-size:9px;letter-spacing:.06em;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+
+/* AWWWARDS-LEVEL DISTINCT PAGE-BY-PAGE TRANSITIONS */
+.transition-curtain{display:grid;place-items:center;clip-path:none}
+.transition-curtain:after{content:attr(data-label);font:800 clamp(44px,11vw,150px)/.85 var(--display);letter-spacing:-.08em;color:rgba(255,255,255,.22);text-transform:uppercase;pointer-events:none}
+
+/* Home: Vermilion Vertical Shutter */
+.transition-curtain.transition-home{background:#f0372d}
+.transition-curtain.transition-home.cover{animation:trHomeIn .65s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--home .transition-curtain{animation:trHomeOut .85s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes trHomeIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes trHomeOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0);visibility:hidden}}
+
+/* About: Obsidian Diagonal Slash */
+.transition-curtain.transition-about{background:#111211}
+.transition-curtain.transition-about:after{color:rgba(220,255,89,.22)}
+.transition-curtain.transition-about.cover{animation:trAboutIn .68s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--about .transition-curtain{animation:trAboutOut .85s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes trAboutIn{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
+@keyframes trAboutOut{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%);visibility:hidden}}
+
+/* Works: Acid Lime Center Split */
+.transition-curtain.transition-works{background:#dcff59}
+.transition-curtain.transition-works:after{color:rgba(20,22,16,.18)}
+.transition-curtain.transition-works.cover{animation:trWorksIn .65s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--works .transition-curtain{animation:trWorksOut .85s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes trWorksIn{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes trWorksOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(50% 0 50% 0);visibility:hidden}}
+
+/* Travel: Midnight Sapphire Radial Iris */
+.transition-curtain.transition-travel{background:#0b1322}
+.transition-curtain.transition-travel:after{color:rgba(125,211,252,.22)}
+.transition-curtain.transition-travel.cover{animation:portal-in .7s cubic-bezier(.7,0,.2,1) forwards}
+.route-enter--travel .transition-curtain{animation:portal-out .9s cubic-bezier(.16,1,.3,1) forwards}
+
+/* Skills+: Indigo-Violet Prism Sweep */
+.transition-curtain.transition-achievements{background:linear-gradient(135deg,#4f46e5,#9333ea)}
+.transition-curtain.transition-achievements.cover{animation:trSkillsIn .68s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--achievements .transition-curtain{animation:trSkillsOut .85s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes trSkillsIn{from{clip-path:inset(100% 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes trSkillsOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 100%);visibility:hidden}}
+
+/* Contact: Amber-Coral Horizon Rise */
+.transition-curtain.transition-contact{background:linear-gradient(135deg,#f59e0b,#f0372d)}
+.transition-curtain.transition-contact.cover{animation:trContactIn .65s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--contact .transition-curtain{animation:trContactOut .85s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes trContactIn{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes trContactOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0);visibility:hidden}}
