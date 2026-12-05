@@ -2,17 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Carpool</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carpool — Groute</title>
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
+  <nav class="groute-nav">
+    <a href="home.html" class="groute-brand"><span class="groute-brand-dot"></span>Groute</a>
+    <div class="groute-links">
+      <a href="home.html">Dashboard</a>
+      <a href="route.html">Route</a>
+      <a href="carpool.html" class="active">Carpool</a>
+      <a href="redeem.html">Redeem</a>
+      <a href="profile.html">Profile</a>
+    </div>
+  </nav>
+
   <div class="container">
+    <span class="eyebrow">02 / SHARED RIDES</span>
     <h2>Create Carpool</h2>
+    <p class="subtitle">Share empty seats and cut per-person commute emissions.</p>
+
     <input id="from" type="text" placeholder="From Location" />
     <input id="to" type="text" placeholder="To Location" />
-    <input id="time" type="text" placeholder="Time" />
-    <input id="seats" type="number" placeholder="Seats Available" />
-    <button id="createBtn">Create</button>
+    <div class="btn-row">
+      <input id="time" type="text" placeholder="Departure Time" />
+      <input id="seats" type="number" placeholder="Seats Available" />
+    </div>
+    <button id="createBtn">Create Carpool</button>
 
     <h3>Available Carpools</h3>
     <ul id="list"></ul>

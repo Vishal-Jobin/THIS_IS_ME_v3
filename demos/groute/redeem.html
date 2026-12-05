@@ -2,19 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Redeem Coupons</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redeem Coupons — Groute</title>
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-  <div class="container dashboard">
-    <h2>Redeem Your Points</h2>
-    <p class="subtitle">Use your points to get coupons and offers!</p>
-    
-    <h3>Your Points: <span id="user-points">0</span></h3>
-
-    <div id="coupons-list" class="dashboard-grid">
-      <!-- Coupons will be loaded here -->
+  <nav class="groute-nav">
+    <a href="home.html" class="groute-brand"><span class="groute-brand-dot"></span>Groute</a>
+    <div class="groute-links">
+      <a href="home.html">Dashboard</a>
+      <a href="route.html">Route</a>
+      <a href="carpool.html">Carpool</a>
+      <a href="redeem.html" class="active">Redeem</a>
+      <a href="profile.html">Profile</a>
     </div>
+  </nav>
+
+  <div class="container dashboard">
+    <span class="eyebrow">03 / REWARDS</span>
+    <h2>Redeem Your Points</h2>
+    <p class="subtitle">Use your eco-commute points to unlock partner coupons and offers.</p>
+    
+    <div class="stat-card" style="margin-bottom:20px">
+      <strong>Available Balance: <span id="user-points" style="color:var(--green)">0</span> pts</strong>
+    </div>
+
+    <div id="coupons-list" class="dashboard-grid"></div>
   </div>
 
   <script type="module" src="./js/redeem.js"></script>

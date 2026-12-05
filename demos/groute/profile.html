@@ -1,22 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — Groute</title>
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
+  <nav class="groute-nav">
+    <a href="home.html" class="groute-brand"><span class="groute-brand-dot"></span>Groute</a>
+    <div class="groute-links">
+      <a href="home.html">Dashboard</a>
+      <a href="route.html">Route</a>
+      <a href="carpool.html">Carpool</a>
+      <a href="redeem.html">Redeem</a>
+      <a href="profile.html" class="active">Profile</a>
+    </div>
+  </nav>
+
   <div class="container">
-    <h2>Profile</h2>
+    <span class="eyebrow">04 / ACCOUNT</span>
+    <h2>Profile & Impact</h2>
+    <p class="subtitle">Your personal commute stats, vehicle profile, and redeemed rewards.</p>
 
-    <p id="uname"></p>
-    <p id="points"></p>
-    <p id="distance"></p>
-    <p id="emission"></p>
+    <div class="stat-row">
+      <div class="stat-card"><p id="uname">User: Demo</p></div>
+      <div class="stat-card"><p id="points">Points: 0</p></div>
+      <div class="stat-card"><p id="distance">Distance: 0 km</p></div>
+      <div class="stat-card"><p id="emission">Emissions: 0 kg</p></div>
+    </div>
 
-    <h3>Vehicle</h3>
-    <input id="fuel" placeholder="petrol / diesel">
-    <button onclick="saveVehicle()">Save</button>
+    <h3>Vehicle Fuel Type</h3>
+    <input id="fuel" placeholder="petrol / diesel / electric">
+    <button onclick="saveVehicle()">Save Vehicle</button>
 
-    <h3>Coupons</h3>
+    <h3>Redeemed Coupons</h3>
     <ul id="coupons"></ul>
   </div>
 

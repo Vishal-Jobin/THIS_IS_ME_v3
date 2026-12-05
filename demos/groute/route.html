@@ -1,16 +1,41 @@
-<link
-  rel="stylesheet"
-  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Route Planning — Groute</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <nav class="groute-nav">
+    <a href="home.html" class="groute-brand"><span class="groute-brand-dot"></span>Groute</a>
+    <div class="groute-links">
+      <a href="home.html">Dashboard</a>
+      <a href="route.html" class="active">Route</a>
+      <a href="carpool.html">Carpool</a>
+      <a href="redeem.html">Redeem</a>
+      <a href="profile.html">Profile</a>
+    </div>
+  </nav>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <div class="container">
+    <span class="eyebrow">01 / ECO NAVIGATION</span>
+    <h2>Route Planning</h2>
+    <p class="subtitle">Compare distance and estimated emissions before starting your trip.</p>
 
-<input id="from" placeholder="From">
-<input id="to" placeholder="To">
-<button onclick="findRoute()">Find Route</button>
-<p id="result"></p>
-<button onclick="startTrip()">Start</button>
+    <input id="from" placeholder="Starting location (e.g. Kochi)">
+    <input id="to" placeholder="Destination (e.g. Kakkanad)">
+    <div class="btn-row">
+      <button onclick="findRoute()">Find Route</button>
+      <button class="secondary" onclick="startTrip()">Start Trip</button>
+    </div>
+    <p id="result" style="margin-top:12px;font-size:13px;color:var(--green);font-weight:600"></p>
 
-<div id="map" style="height:400px"></div>
+    <div id="map" style="height:360px"></div>
+  </div>
 
-<script type="module" src="js/route.js"></script>
+  <script type="module" src="js/route.js"></script>
+</body>
+</html>

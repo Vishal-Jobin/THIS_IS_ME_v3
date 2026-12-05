@@ -2,33 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groute — Eco Mobility Dashboard</title>
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
+  <nav class="groute-nav">
+    <a href="home.html" class="groute-brand"><span class="groute-brand-dot"></span>Groute</a>
+    <div class="groute-links">
+      <a href="home.html" class="active">Dashboard</a>
+      <a href="route.html">Route</a>
+      <a href="carpool.html">Carpool</a>
+      <a href="redeem.html">Redeem</a>
+      <a href="profile.html">Profile</a>
+    </div>
+  </nav>
+
   <div class="container dashboard">
+    <span class="eyebrow">ECO-MOBILITY PLATFORM</span>
     <h2>Welcome to Groute</h2>
-    <p class="subtitle">Choose an option below:</p>
+    <p class="subtitle">Plan low-emission routes, share rides with nearby commuters, and earn sustainability rewards.</p>
 
     <div class="dashboard-grid">
       <a href="route.html" class="dashboard-box">
-        <h3>Route Planning</h3>
-        <p>Plan your most eco-friendly routes.</p>
+        <span class="box-tag">01 / Navigation</span>
+        <h3>Route Planning ↗</h3>
+        <p>Plan your most eco-friendly routes and track trip emissions.</p>
       </a>
       <a href="carpool.html" class="dashboard-box">
-        <h3>Car Pooling</h3>
-        <p>Join or create carpools with others.</p>
+        <span class="box-tag">02 / Shared Rides</span>
+        <h3>Car Pooling ↗</h3>
+        <p>Join or create carpools with commuters heading your way.</p>
       </a>
       <a href="redeem.html" class="dashboard-box">
-        <h3>Redeem</h3>
-        <p>Redeem your points for rewards.</p>
+        <span class="box-tag">03 / Rewards</span>
+        <h3>Redeem Points ↗</h3>
+        <p>Turn your green commute miles into coupons and perks.</p>
       </a>
       <a href="profile.html" class="dashboard-box">
-        <h3>Profile</h3>
-        <p>View and update your profile.</p>
+        <span class="box-tag">04 / Account</span>
+        <h3>Profile & Vehicle ↗</h3>
+        <p>View your total distance, emission savings, and vehicle fuel type.</p>
       </a>
     </div>
   </div>
 </body>
 </html>
-
