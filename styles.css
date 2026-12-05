@@ -3316,7 +3316,8 @@ html.route-enter--home .transition-curtain{clip-path:inset(0);animation:ip-home-
 .ct-italic{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(46px,8.2vw,114px);line-height:.86;color:var(--ink);opacity:.88;animation:csSpring .9s cubic-bezier(.34,1.56,.64,1) .16s backwards}
 .ct-grad{font-family:var(--display);font-weight:800;font-size:clamp(40px,7.6vw,106px);line-height:.86;letter-spacing:-.07em;background:linear-gradient(95deg,#f59e0b,#f0372d,#ec4899);background-size:180% auto;-webkit-background-clip:text;color:transparent;animation:csSpring .95s cubic-bezier(.34,1.56,.64,1) .24s backwards, shShimmer 5s linear infinite}
 
-/* Redesigned Obsidian-Indigo & Amber-Gold 3D Globe Stage */
-.globe-stage{background:radial-gradient(circle at 50% 45%,#201b3d 0,#0d1022 42%,#060710 85%)!important;border-color:rgba(251,191,36,.22)!important;box-shadow:0 28px 80px rgba(6,7,16,.45)}
-.globe-stage .location-pin:before{border-color:#fbbf24;background:#ff7a59;box-shadow:0 0 0 5px rgba(251,191,36,.22),0 0 24px rgba(255,122,89,.85)}
-.globe-stage .location-pin span{background:rgba(13,16,34,.86);border-color:rgba(251,191,36,.35);color:#fef3c7}
+/* Awwwards-Level Midnight Sapphire 3D Earth Stage & Clean Frosted Pins */
+.globe-stage{background:radial-gradient(circle at 50% 48%,#16243d 0,#0b1322 50%,#050912 90%)!important;border-color:rgba(148,197,255,.2)!important;box-shadow:0 32px 90px rgba(5,9,18,.5)}
+.globe-stage:after{border-color:rgba(125,211,252,.14)!important;animation:slow-turn 70s linear infinite}
+.globe-stage .location-pin:before{width:7px;height:7px;border-width:1.5px;border-color:#dcff59;background:#dcff59;box-shadow:0 0 0 4px rgba(220,255,89,.16),0 0 14px rgba(220,255,89,.6)}
+.globe-stage .location-pin span{background:rgba(10,17,31,.82);border-color:rgba(148,197,255,.28);color:#f1f5f9;font-size:9px;letter-spacing:.06em;box-shadow:0 8px 20px rgba(0,0,0,.35)}
