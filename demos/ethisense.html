@@ -5,27 +5,119 @@
 <title>EthiSense — Documents for Decisions</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Georgia,serif;background:#eee9dd;color:#1c1917;min-height:100vh;display:grid;place-items:center;padding:32px}
-  .doc{width:min(860px,100%);background:#faf8f3;border:1px solid #d6d0c4;border-radius:18px;padding:40px;box-shadow:0 20px 50px rgba(28,25,23,.08)}
-  .badge{display:inline-block;font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#78716c;border:1px solid #d6d0c4;padding:5px 10px;border-radius:999px;margin-bottom:20px}
-  h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.03em;margin-bottom:14px}
-  p{font-family:system-ui,sans-serif;color:#57534e;font-size:16px;line-height:1.65;max-width:620px;margin-bottom:28px}
-  .lenses{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-family:system-ui,sans-serif}
-  .lens{background:#f3efe6;border:1px solid #e2ddd2;border-radius:12px;padding:16px}
-  .lens strong{display:block;font-size:13px;margin-bottom:6px;color:#1c1917}
-  .lens span{font-size:12px;color:#57534e;line-height:1.5}
+  body{font-family:system-ui,-apple-system,sans-serif;background:#eee9dd;color:#1c1917;min-height:100vh}
+  header{background:#faf8f3;border-bottom:1px solid #d6d0c4;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+  .brand{font-family:Georgia,serif;font-size:20px;font-weight:700;letter-spacing:-.02em}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav button{border:1px solid #d6d0c4;background:transparent;padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;color:#57534e;transition:.2s}
+  nav button.active,nav button:hover{background:#1c1917;color:#faf8f3;border-color:#1c1917}
+  main{max-width:960px;margin:36px auto;padding:0 24px}
+  .view{display:none}.view.active{display:block}
+  .hero{background:#faf8f3;border:1px solid #d6d0c4;border-radius:18px;padding:38px;margin-bottom:24px}
+  .badge{display:inline-block;font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#78716c;border:1px solid #d6d0c4;padding:5px 10px;border-radius:999px;margin-bottom:16px}
+  h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,50px);letter-spacing:-.03em;margin-bottom:12px}
+  .lead{color:#57534e;font-size:16px;line-height:1.65;max-width:640px;margin-bottom:24px}
+  .btn-primary{background:#1c1917;color:#faf8f3;border:0;padding:11px 20px;border-radius:10px;font-size:14px;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:#faf8f3;border:1px solid #d6d0c4;border-radius:14px;padding:22px}
+  .card h3{font-family:Georgia,serif;font-size:18px;margin-bottom:8px}
+  .card p{font-size:13px;color:#57534e;line-height:1.55}
+  textarea,input{width:100%;padding:12px;border:1px solid #d6d0c4;border-radius:10px;background:#fff;font:inherit;margin:8px 0 16px}
+  .lens-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .lens-pill{border:1px solid #d6d0c4;background:#f3efe6;padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer}
+  .lens-pill.active{background:#9a3412;color:#fff;border-color:#9a3412}
+  .output-box{background:#f3efe6;border-left:3px solid #9a3412;padding:16px;border-radius:8px;font-size:14px;line-height:1.6}
 </style>
 </head>
 <body>
-  <div class="doc">
-    <span class="badge">React + TypeScript · Local-First</span>
-    <h1>EthiSense</h1>
-    <p>Explore ethical decisions from multiple perspectives. Your reflections, trade-offs, and data stay strictly on your device.</p>
-    <div class="lenses">
-      <div class="lens"><strong>Consequences</strong><span>Evaluate short- and long-term impact across stakeholders.</span></div>
-      <div class="lens"><strong>Principles</strong><span>Check alignment with core duties, rights, and fairness.</span></div>
-      <div class="lens"><strong>Privacy</strong><span>Zero cloud tracking—all decision documents stay local.</span></div>
-    </div>
-  </div>
+  <header>
+    <div class="brand">EthiSense</div>
+    <nav>
+      <button class="active" data-view="home">Home</button>
+      <button data-view="explorer">Decision Explorer</button>
+      <button data-view="lenses">Ethical Lenses</button>
+      <button data-view="journal">Local Journal</button>
+    </nav>
+  </header>
+  <main>
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <span class="badge">React + TypeScript · Local-First Privacy</span>
+        <h1>Documents for decisions.</h1>
+        <p class="lead">EthiSense helps you explore ethical decisions from multiple perspectives. Your reflections, stakeholder notes, and trade-offs stay strictly on your device.</p>
+        <button class="btn-primary" onclick="switchView('explorer')">Start a Decision Document →</button>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Consequences</h3><p>Map short- and long-term outcomes across every affected stakeholder group.</p></div>
+        <div class="card"><h3>Principles</h3><p>Test your options against duties, fairness, transparency, and consent.</p></div>
+        <div class="card"><h3>100% On-Device</h3><p>Zero cloud sync or tracking. Everything lives in your browser storage.</p></div>
+      </div>
+    </section>
+
+    <section id="view-explorer" class="view">
+      <div class="card">
+        <h3>Decision Explorer</h3>
+        <p style="margin-bottom:14px">Describe a choice you're weighing, then switch lenses to inspect trade-offs.</p>
+        <label><strong>Decision Title</strong></label>
+        <input id="dTitle" value="Deploying on-device AI vs cloud inference for user photos">
+        <label><strong>Context & Stakeholders</strong></label>
+        <textarea id="dContext" rows="3">Users upload photos of lost items. Cloud AI is slightly more accurate, while on-device TensorFlow.js keeps photos private.</textarea>
+        <div class="lens-tabs">
+          <button class="lens-pill active" data-lens="util">Utilitarian (Outcomes)</button>
+          <button class="lens-pill" data-lens="deon">Deontological (Duties)</button>
+          <button class="lens-pill" data-lens="care">Care Ethics (Trust)</button>
+        </div>
+        <div class="output-box" id="lensOutput"></div>
+        <button class="btn-primary" style="margin-top:16px" onclick="saveDecision()">Save to Local Journal</button>
+      </div>
+    </section>
+
+    <section id="view-lenses" class="view">
+      <div class="grid">
+        <div class="card"><h3>Utilitarian Lens</h3><p>Evaluates net benefit and harm across all stakeholders affected by the decision.</p></div>
+        <div class="card"><h3>Deontological Lens</h3><p>Focuses on universal rules, user consent, and respecting individual autonomy.</p></div>
+        <div class="card"><h3>Virtue Ethics</h3><p>Asks what a conscientious, trustworthy builder would do in this situation.</p></div>
+        <div class="card"><h3>Care & Trust</h3><p>Prioritizes protecting vulnerable users and maintaining long-term relationships.</p></div>
+      </div>
+    </section>
+
+    <section id="view-journal" class="view">
+      <div class="card">
+        <h3>Saved Local Decisions</h3>
+        <p style="margin-bottom:14px">Stored locally in your browser—never sent to any server.</p>
+        <div id="journalList" class="grid"></div>
+      </div>
+    </section>
+  </main>
+<script>
+  const lensText = {
+    util: 'Net Outcome: On-device processing eliminates server data-breach risk for all users while still delivering fast object recognition.',
+    deon: 'Duty & Consent: Users should not have personal photos transmitted to third-party servers without explicit necessity.',
+    care: 'Trust & Care: Keeping sensitive images local builds immediate user confidence and protects privacy by default.'
+  };
+  function switchView(id){
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.view===id));
+    document.getElementById('view-'+id).classList.add('active');
+    if(id==='journal') renderJournal();
+  }
+  document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+  document.querySelectorAll('.lens-pill').forEach(p=>p.addEventListener('click',()=>{
+    document.querySelectorAll('.lens-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+    document.getElementById('lensOutput').textContent = lensText[p.dataset.lens];
+  }));
+  document.getElementById('lensOutput').textContent = lensText.util;
+  function saveDecision(){
+    const list = JSON.parse(localStorage.getItem('ethisense-docs')||'[]');
+    list.unshift({title:document.getElementById('dTitle').value, date:new Date().toLocaleDateString()});
+    localStorage.setItem('ethisense-docs', JSON.stringify(list));
+    switchView('journal');
+  }
+  function renderJournal(){
+    const list = JSON.parse(localStorage.getItem('ethisense-docs')||'[{"title":"On-device AI vs Cloud Inference","date":"Today"}]');
+    document.getElementById('journalList').innerHTML = list.map(d=>`<div class="card"><h3>${d.title}</h3><p>Saved locally · ${d.date}</p></div>`).join('');
+  }
+</script>
 </body>
 </html>

@@ -5,31 +5,106 @@
 <title>College Tracker — Java Swing + JDBC</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,sans-serif;background:#1e293b;color:#f8fafc;min-height:100vh;display:grid;place-items:center;padding:32px}
-  .window{width:min(880px,100%);background:#0f172a;border:1px solid #334155;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)}
-  .titlebar{background:#1e293b;padding:12px 18px;display:flex;align-items:center;gap:8px;font-family:monospace;font-size:12px;color:#94a3b8;border-bottom:1px solid #334155}
-  .dot{width:10px;height:10px;border-radius:50%;background:#475569}
-  .body{padding:32px}
-  h1{font-size:clamp(28px,4.5vw,46px);margin-bottom:10px;letter-spacing:-.03em}
-  p{color:#94a3b8;font-size:15px;margin-bottom:24px;line-height:1.6}
-  .frames{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-family:monospace;font-size:12px}
-  .frame{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px;color:#38bdf8}
-  .frame span{display:block;color:#cbd5e1;margin-top:6px;font-family:system-ui,sans-serif;font-size:12px}
+  body{font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#f8fafc;min-height:100vh;padding:24px;display:grid;place-items:center}
+  .window{width:min(960px,100%);background:#1e293b;border:1px solid #334155;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .titlebar{background:#0b1120;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #334155;font-family:monospace;font-size:12px;color:#94a3b8}
+  .dots{display:flex;gap:7px}.dot{width:10px;height:10px;border-radius:50%;background:#475569}
+  .tabs{display:flex;gap:6px;background:#0f172a;padding:10px 18px;border-bottom:1px solid #334155;flex-wrap:wrap}
+  .tab{border:1px solid #334155;background:transparent;color:#94a3b8;padding:7px 14px;border-radius:8px;font-family:monospace;font-size:12px;cursor:pointer}
+  .tab.active,.tab:hover{background:#38bdf8;color:#0f172a;border-color:#38bdf8;font-weight:700}
+  .body{padding:28px}.frame{display:none}.frame.active{display:block}
+  h2{font-size:24px;margin-bottom:8px}p.sub{color:#94a3b8;font-size:14px;margin-bottom:20px}
+  .form-box{max-width:400px;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:20px}
+  input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;margin:6px 0 14px;font:inherit}
+  .btn{background:#38bdf8;color:#0f172a;border:0;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer}
+  table{width:100%;border-collapse:collapse;background:#0f172a;border-radius:12px;overflow:hidden;border:1px solid #334155}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #1e293b;font-size:13px}
+  th{background:#0b1120;color:#38bdf8;font-family:monospace;font-size:11px;text-transform:uppercase}
+  .pill{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;background:#0369a1;color:#e0f2fe}
 </style>
 </head>
 <body>
   <div class="window">
-    <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:8px">CollegeTracker — Java Swing / JDBC</span></div>
+    <div class="titlebar">
+      <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <span>CollegeTracker — Java Swing / JDBC (DBConnection)</span>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-frame="student">StudentFrame.java</button>
+      <button class="tab" data-frame="admin">AdminFrame.java</button>
+      <button class="tab" data-frame="login">LoginFrame.java</button>
+      <button class="tab" data-frame="signup">SignupFrame.java</button>
+    </div>
     <div class="body">
-      <h1>College Tracker</h1>
-      <p>Desktop academic management system built with Java Swing and JDBC database connectivity.</p>
-      <div class="frames">
-        <div class="frame">LoginFrame.java<span>Role-based sign-in</span></div>
-        <div class="frame">SignupFrame.java<span>Student registration</span></div>
-        <div class="frame">StudentFrame.java<span>Course & grade view</span></div>
-        <div class="frame">AdminFrame.java<span>Records & DB management</span></div>
-      </div>
+      <section id="frame-student" class="frame active">
+        <h2>Student Portal</h2>
+        <p class="sub">Track enrolled courses, attendance percentages, and semester grades via JDBC.</p>
+        <table>
+          <thead><tr><th>Course Code</th><th>Subject</th><th>Attendance</th><th>Grade</th></tr></thead>
+          <tbody>
+            <tr><td>CS301</td><td>Data Structures & Algorithms</td><td>92%</td><td><span class="pill">A+</span></td></tr>
+            <tr><td>CS304</td><td>Database Management Systems</td><td>88%</td><td><span class="pill">A</span></td></tr>
+            <tr><td>CS308</td><td>Object-Oriented Java</td><td>95%</td><td><span class="pill">A+</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="frame-admin" class="frame">
+        <h2>Admin Console</h2>
+        <p class="sub">Manage student records and add new academic entries to the database.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+          <input id="stuName" placeholder="Student Name" style="max-width:220px;margin:0">
+          <input id="stuCourse" placeholder="Course (e.g. CS309)" style="max-width:180px;margin:0">
+          <button class="btn" onclick="addStudent()">Add Record</button>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th>Student</th><th>Department</th><th>Status</th></tr></thead>
+          <tbody id="adminRows">
+            <tr><td>101</td><td>Vishal Jobin</td><td>Computer Science</td><td><span class="pill">Active</span></td></tr>
+            <tr><td>102</td><td>Asha Menon</td><td>Computer Science</td><td><span class="pill">Active</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="frame-login" class="frame">
+        <div class="form-box">
+          <h2>LoginFrame</h2>
+          <p class="sub">Authenticate via DBConnection.java</p>
+          <label>Username</label><input value="vishal.cs">
+          <label>Password</label><input type="password" value="••••••••">
+          <button class="btn" onclick="openFrame('student')">Sign In →</button>
+        </div>
+      </section>
+
+      <section id="frame-signup" class="frame">
+        <div class="form-box">
+          <h2>SignupFrame</h2>
+          <p class="sub">Register a new student account</p>
+          <label>Full Name</label><input placeholder="Enter full name">
+          <label>Role</label><select><option>Student</option><option>Admin</option></select>
+          <button class="btn" onclick="openFrame('login')">Create Account →</button>
+        </div>
+      </section>
     </div>
   </div>
+<script>
+  function openFrame(name){
+    document.querySelectorAll('.frame').forEach(f=>f.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.frame===name));
+    document.getElementById('frame-'+name).classList.add('active');
+  }
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>openFrame(t.dataset.frame)));
+  let nextId = 103;
+  function addStudent(){
+    const name = document.getElementById('stuName').value.trim();
+    const course = document.getElementById('stuCourse').value.trim() || 'Computer Science';
+    if(!name) return;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${nextId++}</td><td>${name}</td><td>${course}</td><td><span class="pill">Active</span></td>`;
+    document.getElementById('adminRows').appendChild(tr);
+    document.getElementById('stuName').value = '';
+    document.getElementById('stuCourse').value = '';
+  }
+</script>
 </body>
 </html>
