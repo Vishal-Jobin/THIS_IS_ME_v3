@@ -3400,3 +3400,72 @@ html.route-enter--home .transition-curtain{clip-path:inset(0);animation:ip-home-
 .route-enter--contact .transition-curtain{animation:gpuContactOut .55s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes gpuContactIn{from{transform:translate3d(0,100%,0)}to{transform:translate3d(0,0,0)}}
 @keyframes gpuContactOut{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-100%,0);visibility:hidden}}
+
+/* LOCKED DARK THEME (SWITCHER HIDDEN, CODE PRESERVED) */
+.theme-toggle{display:none!important}
+
+/* HIGH-END DARK-LUXURY AWWWARDS PAGE TRANSITIONS (60FPS GPU) */
+.transition-curtain{background:transparent!important;display:flex!important;align-items:stretch;justify-content:stretch;transform:none!important;opacity:1;overflow:hidden;perspective:1200px}
+.transition-curtain:after{position:fixed;inset:0;display:grid;place-items:center;z-index:5;color:rgba(255,255,255,.14)!important;font-size:clamp(38px,9vw,120px)!important;letter-spacing:-.07em}
+.transition-curtain .tc-bar{flex:1;background:#0d0e0e;will-change:transform,opacity;display:none}
+
+/* 1. HOME: 5-Column Staggered Piano-Key Louvers + Vermilion Hairline */
+.transition-curtain.transition-home .tc-bar{display:block;border-right:1px solid rgba(240,55,45,.22);transform:scaleY(0);transform-origin:top}
+.transition-curtain.transition-home.cover .tc-bar{animation:awLouverIn .42s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--home .transition-curtain .tc-bar{transform:scaleY(1);transform-origin:bottom;animation:awLouverOut .48s cubic-bezier(.16,1,.3,1) forwards}
+.transition-curtain.transition-home .tc-bar:nth-child(2){animation-delay:.04s}
+.transition-curtain.transition-home .tc-bar:nth-child(3){animation-delay:.08s}
+.transition-curtain.transition-home .tc-bar:nth-child(4){animation-delay:.12s}
+.transition-curtain.transition-home .tc-bar:nth-child(5){animation-delay:.16s}
+@keyframes awLouverIn{to{transform:scaleY(1)}}
+@keyframes awLouverOut{to{transform:scaleY(0)}}
+
+/* 2. ABOUT: 3D Architectural Monolith Flip */
+.transition-curtain.transition-about{background:#111211!important;border:1px solid rgba(220,255,89,.18);transform-origin:left center}
+.transition-curtain.transition-about.cover{animation:awFlipIn .5s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--about .transition-curtain{animation:awFlipOut .55s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes awFlipIn{from{transform:rotateY(-88deg) scale(.92);opacity:0}to{transform:rotateY(0) scale(1);opacity:1}}
+@keyframes awFlipOut{from{transform:rotateY(0) scale(1);opacity:1}to{transform:rotateY(88deg) scale(.92);opacity:0;visibility:hidden}}
+
+/* 3. WORKS: Interlocking Twin Split-Doors + 1px Lime Laser Seam */
+.transition-curtain.transition-works:before{content:"";position:absolute;inset:0 0 50% 0;background:#101211;border-bottom:1px solid rgba(220,255,89,.45);will-change:transform}
+.transition-curtain.transition-works{background:transparent!important}
+.transition-curtain.transition-works .tc-bar:first-child{display:block;position:absolute;inset:50% 0 0 0;background:#101211;border-top:1px solid rgba(220,255,89,.45)}
+.transition-curtain.transition-works.cover:before{animation:awDoorTopIn .46s cubic-bezier(.77,0,.18,1) forwards}
+.transition-curtain.transition-works.cover .tc-bar:first-child{animation:awDoorBotIn .46s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--works .transition-curtain:before{animation:awDoorTopOut .52s cubic-bezier(.16,1,.3,1) forwards}
+.route-enter--works .transition-curtain .tc-bar:first-child{animation:awDoorBotOut .52s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes awDoorTopIn{from{transform:translate3d(0,-100%,0)}to{transform:translate3d(0,0,0)}}
+@keyframes awDoorBotIn{from{transform:translate3d(0,100%,0)}to{transform:translate3d(0,0,0)}}
+@keyframes awDoorTopOut{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-100%,0)}}
+@keyframes awDoorBotOut{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,100%,0)}}
+
+/* 4. TRAVEL: Midnight Sapphire Wormhole Warp */
+.transition-curtain.transition-travel{background:radial-gradient(circle at center,#12223d 0,#070b14 75%)!important}
+.transition-curtain.transition-travel:before{content:"";position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;border:1px solid rgba(125,211,252,.35);box-shadow:0 0 60px rgba(56,189,248,.18)}
+.transition-curtain.transition-travel.cover{animation:awWarpIn .48s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--travel .transition-curtain{animation:awWarpOut .56s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes awWarpIn{from{transform:scale(1.16);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes awWarpOut{from{transform:scale(1);opacity:1}to{transform:scale(.88);opacity:0;visibility:hidden}}
+
+/* 5. SKILLS+: 5-Row Alternating Horizontal Venetian Ribbons */
+.transition-curtain.transition-achievements{flex-direction:column}
+.transition-curtain.transition-achievements .tc-bar{display:block;background:#0c0c18;border-bottom:1px solid rgba(139,92,246,.22);transform:translate3d(-100%,0,0)}
+.transition-curtain.transition-achievements .tc-bar:nth-child(even){transform:translate3d(100%,0,0)}
+.transition-curtain.transition-achievements.cover .tc-bar{animation:awVenIn .42s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--achievements .transition-curtain .tc-bar{transform:translate3d(0,0,0);animation:awVenOutL .48s cubic-bezier(.16,1,.3,1) forwards}
+.route-enter--achievements .transition-curtain .tc-bar:nth-child(even){animation-name:awVenOutR}
+.transition-curtain.transition-achievements .tc-bar:nth-child(2){animation-delay:.03s}
+.transition-curtain.transition-achievements .tc-bar:nth-child(3){animation-delay:.06s}
+.transition-curtain.transition-achievements .tc-bar:nth-child(4){animation-delay:.09s}
+.transition-curtain.transition-achievements .tc-bar:nth-child(5){animation-delay:.12s}
+@keyframes awVenIn{to{transform:translate3d(0,0,0)}}
+@keyframes awVenOutL{to{transform:translate3d(100%,0,0)}}
+@keyframes awVenOutR{to{transform:translate3d(-100%,0,0)}}
+
+/* 6. CONTACT: Onyx Aperture Iris + Subtle Rotation */
+.transition-curtain.transition-contact{background:#0f0d0c!important;border:1px solid rgba(245,158,11,.22)}
+.transition-curtain.transition-contact.cover{animation:awIrisIn .46s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--contact .transition-curtain{animation:awIrisOut .54s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes awIrisIn{from{transform:scale(.82) rotate(-3deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
+@keyframes awIrisOut{from{transform:scale(1) rotate(0deg);opacity:1}to{transform:scale(1.1) rotate(3deg);opacity:0;visibility:hidden}}
