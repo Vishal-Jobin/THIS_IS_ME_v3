@@ -268,8 +268,16 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
-    reveals.forEach(el => observer.observe(el));
+    }, { threshold: 0.02, rootMargin: '0px 0px 60px 0px' });
+    reveals.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 1.05) {
+        el.classList.add('in-view');
+        if (el.classList.contains('skill-node')) el.classList.add('skill-active');
+      } else {
+        observer.observe(el);
+      }
+    });
   } else reveals.forEach(el => el.classList.add('in-view'));
   if (window.gsap && window.ScrollTrigger && !reducedMotion) {
     gsap.registerPlugin(ScrollTrigger);

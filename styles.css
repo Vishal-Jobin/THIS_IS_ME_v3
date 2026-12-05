@@ -3238,3 +3238,34 @@ html.route-enter--home .transition-curtain{clip-path:inset(0);animation:ip-home-
   .sh-seal-wrap{display:none}
   .sh-stats-strip{grid-template-columns:1fr}
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+
+/* UPGRADED PAGE-SPECIFIC TYPOGRAPHY & KINETIC ANIMATIONS */
+
+/* Works: Space Grotesk 3D Flip + Acid Lime Pill Highlight */
+.works-hero-title{font-family:var(--ui);font-weight:700;letter-spacing:-.055em;perspective:900px}
+.works-hero-title .wh-line>span{transform-origin:bottom center;animation:whFlip3D 1s cubic-bezier(.16,1,.3,1) backwards}
+.works-hero-title .wh-line:nth-child(2)>span{animation-delay:.16s}
+.works-hero-title em{background:var(--lime);color:#141610;padding:2px 16px 6px;border-radius:14px;display:inline-block;transform:rotate(-1.8deg);box-shadow:0 12px 30px rgba(220,255,89,.28);transition:transform .3s var(--ease)}
+.works-hero-title em:hover{transform:rotate(0deg) scale(1.03)}
+@keyframes whFlip3D{from{transform:rotateX(-68deg) translateY(38px);opacity:0}to{transform:rotateX(0deg) translateY(0);opacity:1}}
+
+/* Travel: Editorial Serif Italic + Holographic Cyan/Emerald Gradient + Tracking Condense */
+.travel-hero-title{font-family:var(--ui);font-weight:700;letter-spacing:-.045em}
+.travel-hero-title .th-left{animation:thTrackIn 1.1s cubic-bezier(.16,1,.3,1) backwards}
+.travel-hero-title .th-right{animation:thTrackIn 1.1s cubic-bezier(.16,1,.3,1) .14s backwards}
+.travel-hero-title em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.12em;letter-spacing:-.02em;-webkit-text-stroke:0;background:linear-gradient(100deg,#38bdf8,#34d399,#a3e635,#38bdf8);background-size:220% auto;-webkit-background-clip:text;color:transparent;animation:shShimmer 6s linear infinite}
+@keyframes thTrackIn{from{letter-spacing:.18em;opacity:0;filter:blur(8px)}to{letter-spacing:-.045em;opacity:1;filter:none}}
+
+/* Skills+: Brutalist Grotesk/Mono + Indigo-Violet Prism + Animated Underline Sweep */
+.skills-hero-title{font-family:var(--ui);font-weight:700;letter-spacing:-.05em}
+.skills-hero-title em{position:relative;display:inline-block;background:linear-gradient(95deg,#6366f1,#a855f7,#ec4899,#6366f1);background-size:220% auto;-webkit-background-clip:text;color:transparent;animation:shShimmer 4.5s linear infinite}
+.skills-hero-title em:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;border-radius:4px;background:linear-gradient(90deg,#6366f1,#ec4899);transform:scaleX(0);transform-origin:left;animation:shUnderline 1s var(--ease) .45s forwards}
+@keyframes shUnderline{to{transform:scaleX(1)}}
+
+/* Contact: Mixed Serif Italic + Warm Gold-to-Coral Gradient + Elastic Spring Rise */
+.contact-stair-title .cs-1{font-family:var(--ui);font-weight:700;letter-spacing:-.05em;animation:csSpring .95s cubic-bezier(.34,1.56,.64,1) backwards}
+.contact-stair-title .cs-2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;-webkit-text-stroke:0;color:var(--ink);opacity:.85;animation:csSpring .95s cubic-bezier(.34,1.56,.64,1) .12s backwards}
+.contact-stair-title .cs-3{background:linear-gradient(95deg,#f59e0b,#f0372d,#ec4899);background-size:180% auto;-webkit-background-clip:text;color:transparent;animation:csSpring .95s cubic-bezier(.34,1.56,.64,1) .24s backwards, shShimmer 5s linear infinite}
+@keyframes csSpring{from{transform:translateY(52px) scale(.94);opacity:0}to{transform:none;opacity:1}}
