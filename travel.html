@@ -4,17 +4,23 @@
 <header class="site-header" id="siteHeader"><nav class="nav-links" aria-label="Main navigation"><a class="nav-link" href="index.html">HOME</a><a class="nav-link" href="about.html">ABOUT</a><a class="nav-link" href="works.html">WORKS</a><a class="nav-link active" href="travel.html" aria-current="page">TRAVEL</a><a class="nav-link" href="achievements.html">SKILLS+</a><a class="nav-link" href="contact.html">CONTACT</a></nav><button class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Toggle light/dark theme"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></header>
 <main class="page-wrap travel-page-wrap">
 <div class="page-topline"><div class="section-index"><b>03</b><span>/ An atlas of memories</span></div><div class="section-aside">Real places. Personal coordinates.</div></div>
-<div class="travel-heading">
-  <div class="travel-status-telemetry reveal">
+<div class="travel-hero-pro">
+  <svg class="travel-radar-bg" viewBox="0 0 800 320" fill="none" aria-hidden="true">
+    <circle cx="400" cy="160" r="110" stroke="currentColor" stroke-dasharray="4 6" opacity=".25"/>
+    <circle cx="400" cy="160" r="190" stroke="currentColor" opacity=".14"/>
+    <ellipse cx="400" cy="160" rx="340" ry="78" stroke="currentColor" opacity=".18"/>
+    <line x1="40" y1="160" x2="760" y2="160" stroke="currentColor" stroke-dasharray="3 5" opacity=".2"/>
+  </svg>
+  <div class="travel-status-telemetry">
     <span class="telemetry-beacon"></span>
     <span class="telemetry-tag">GLOBAL DISPATCH · 07 COORDINATES ACTIVE</span>
     <span class="telemetry-coord" id="headerCoordTicker">09° 56′ N / 76° 16′ E</span>
   </div>
-  <h1 class="page-heading reveal ending-title-travel-hero">
-    <span class="title-line-top">The world</span>
-    <span class="title-line-bot">is a <span class="stroke scroll-fill kinetic-cyan-gradient" data-text="workshop.">workshop.</span></span>
+  <h1 class="travel-hero-title">
+    <span class="th-left">THE WORLD</span>
+    <span class="th-right">IS A <em>WORKSHOP.</em></span>
   </h1>
-  <p class="heading-copy reveal">Places change your point of view. Rotate the globe, find a pin, and take a short trip into the memories attached to it. Select a place to depart.</p>
+  <p class="travel-hero-sub">Places change your point of view. Rotate the 3D globe, lock onto a pin, and explore the field notes attached to each coordinate.</p>
 </div>
 <section class="globe-stage reveal" id="globeStage" aria-label="Interactive rotating 3D globe"><div class="globe-meta"><span><i class="live-mark">Globe online</i> / Interactive atlas</span><span>Drag to rotate · Select a destination</span></div><canvas class="globe-canvas" id="globeCanvas" aria-label="Drag the globe to rotate it" role="img"></canvas><div class="globe-halo"></div><div class="globe-pins" id="globePins"><button class="location-pin" data-id="kochi" aria-label="Explore Kochi, India"><span>Kochi, IN ↗</span></button><button class="location-pin" data-id="singapore" aria-label="Explore Singapore"><span>Singapore ↗</span></button><button class="location-pin" data-id="kuala-lumpur" aria-label="Explore Kuala Lumpur, Malaysia"><span>Kuala Lumpur ↗</span></button><button class="location-pin" data-id="bangkok" aria-label="Explore Bangkok, Thailand"><span>Bangkok ↗</span></button><button class="location-pin" data-id="kuwait" aria-label="Explore Kuwait City, Kuwait"><span>Kuwait City ↗</span></button><button class="location-pin" data-id="tokyo" aria-label="Explore Tokyo, Japan"><span>Tokyo ↗</span></button><button class="location-pin" data-id="london" aria-label="Explore London, United Kingdom"><span>London ↗</span></button></div><div class="globe-center-label"><div class="tiny">One planet / endless perspective</div><h3>Where to next?</h3></div><div class="globe-instruction"><b>↔</b><span>Move the world<br>to change your view</span></div><div class="globe-coordinates">Lat / long<br><strong id="globeCoords">09° 56′ N — 76° 16′ E</strong></div></section>
 <div class="atlas-destination-rail" aria-label="Choose a destination directly">
