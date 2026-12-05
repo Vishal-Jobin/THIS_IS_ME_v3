@@ -1027,8 +1027,10 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setClearColor(0x000000,0);
       const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(36,1,.1,100); camera.position.z = innerWidth < 640 ? 4.8 : 4.25;
       const root = new THREE.Group(); scene.add(root);
-      const texture = new THREE.CanvasTexture(makeEarthTexture()); texture.colorSpace = THREE.SRGBColorSpace;
-      const earth = new THREE.Mesh(new THREE.SphereGeometry(1.36,96,96), new THREE.MeshPhongMaterial({map:texture,shininess:18,specular:new THREE.Color('#7dd3fc'),emissive:new THREE.Color('#091322')})); root.add(earth);
+      const fallbackTex = new THREE.CanvasTexture(makeEarthTexture()); fallbackTex.colorSpace = THREE.SRGBColorSpace;
+      const earthMat = new THREE.MeshPhongMaterial({map:fallbackTex,shininess:18,specular:new THREE.Color('#7dd3fc'),emissive:new THREE.Color('#091322')});
+      new THREE.TextureLoader().load('https://unpkg.com/three-globe/example/img/earth-night.jpg', tex => { tex.colorSpace = THREE.SRGBColorSpace; earthMat.map = tex; earthMat.needsUpdate = true; });
+      const earth = new THREE.Mesh(new THREE.SphereGeometry(1.36,96,96), earthMat); root.add(earth);
       root.add(new THREE.Mesh(new THREE.SphereGeometry(1.368,36,36),new THREE.MeshBasicMaterial({color:0x93c5fd,wireframe:true,transparent:true,opacity:.04})));
       root.add(new THREE.Mesh(new THREE.SphereGeometry(1.425,48,48),new THREE.MeshBasicMaterial({color:0x60a5fa,transparent:true,opacity:.095,side:THREE.BackSide})));
       root.add(new THREE.Mesh(new THREE.SphereGeometry(1.49,48,48),new THREE.MeshBasicMaterial({color:0x2dd4bf,transparent:true,opacity:.045,side:THREE.BackSide})));
@@ -1058,7 +1060,7 @@
       let autoRotate=true,dragging=false,targetX=.22,targetY=-2.9,downX=0,downY=0,dragDistance=0;root.rotation.y=targetY;root.rotation.x=targetX;
       $$('[data-destination-shortcut]').forEach(btn=>btn.addEventListener('mouseenter',()=>{const c=coords[btn.dataset.destinationShortcut];if(!c||dragging)return;autoRotate=false;targetX=Math.max(-.9,Math.min(.9,(c[0]-12)*.015));targetY=-(c[1]+90)*Math.PI/180;}));
       $$('[data-destination-shortcut]').forEach(btn=>btn.addEventListener('mouseleave',()=>{if(!dragging)autoRotate=true;}));
-      const resize=()=>{const rect=globeStage.getBoundingClientRect();renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/Math.max(1,rect.height);camera.position.z=innerWidth<640?4.8:4.2;camera.updateProjectionMatrix();};resize();window.addEventListener('resize',resize);
+      const resize=()=>{const rect=globeStage.getBoundingClientRect();renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/Math.max(1,rect.height);camera.position.z=innerWidth<640?5.6:5.1;camera.updateProjectionMatrix();};resize();window.addEventListener('resize',resize);
       globeCanvas.addEventListener('pointerdown',e=>{dragging=true;autoRotate=false;downX=e.clientX;downY=e.clientY;dragDistance=0;globeCanvas.setPointerCapture(e.pointerId);});
       globeCanvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-downX,dy=e.clientY-downY;dragDistance+=Math.abs(dx)+Math.abs(dy);targetY+=dx*.006;targetX=Math.max(-1.1,Math.min(1.1,targetX+dy*.004));downX=e.clientX;downY=e.clientY;});
       globeCanvas.addEventListener('pointerup',()=>{dragging=false;window.setTimeout(()=>{if(!dragging)autoRotate=true;},1400);});globeCanvas.addEventListener('pointercancel',()=>{dragging=false;autoRotate=true;});
