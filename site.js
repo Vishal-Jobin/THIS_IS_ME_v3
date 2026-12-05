@@ -254,9 +254,10 @@
   if(page==='about'){
     let homeLock=false;
     const goHome=()=>{if(homeLock)return;homeLock=true;const link=$('a[href="index.html"]');if(link)link.click();else window.location.href='index.html';};
-    window.addEventListener('wheel',e=>{if(window.scrollY<=2&&e.deltaY < -18&&!e.ctrlKey){e.preventDefault();goHome();}},{passive:false});
+    const aboutEnteredAt = Date.now();
+    window.addEventListener('wheel',e=>{if(Date.now()-aboutEnteredAt>700&&window.scrollY<=1&&e.deltaY<-35&&!e.ctrlKey){e.preventDefault();goHome();}},{passive:false});
     let touchStartY=0;window.addEventListener('touchstart',e=>{touchStartY=e.touches[0]?.clientY||0;},{passive:true});
-    window.addEventListener('touchend',e=>{const endY=e.changedTouches[0]?.clientY||0;if(window.scrollY<=2&&endY-touchStartY>72&&!e.target.closest('button,a,input,textarea,select'))goHome();},{passive:true});
+    window.addEventListener('touchend',e=>{const endY=e.changedTouches[0]?.clientY||0;if(Date.now()-aboutEnteredAt>700&&window.scrollY<=1&&endY-touchStartY>90&&!e.target.closest('button,a,input,textarea,select'))goHome();},{passive:true});
   }
 
   // Scroll choreography: reusable in-view reveals, section rule draws, and scrubbed typography.

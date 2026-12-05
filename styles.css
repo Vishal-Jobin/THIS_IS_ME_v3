@@ -3368,3 +3368,35 @@ html.route-enter--home .transition-curtain{clip-path:inset(0);animation:ip-home-
 .route-enter--contact .transition-curtain{animation:trContactOut .85s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes trContactIn{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes trContactOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+
+/* 60FPS GPU-ACCELERATED PAGE TRANSITIONS (NO LAGGY CLIP-PATH REPAINTS) */
+.transition-curtain{clip-path:none!important;will-change:transform,opacity;transform:translate3d(0,-100%,0);opacity:1}
+.transition-curtain.transition-home.cover{animation:gpuHomeIn .45s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--home .transition-curtain{animation:gpuHomeOut .55s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes gpuHomeIn{from{transform:translate3d(0,-100%,0)}to{transform:translate3d(0,0,0)}}
+@keyframes gpuHomeOut{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,100%,0);visibility:hidden}}
+
+.transition-curtain.transition-about.cover{transform-origin:left;animation:gpuAboutIn .45s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--about .transition-curtain{transform-origin:right;animation:gpuAboutOut .55s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes gpuAboutIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes gpuAboutOut{from{transform:scaleX(1)}to{transform:scaleX(0);visibility:hidden}}
+
+.transition-curtain.transition-works.cover{transform-origin:center;animation:gpuWorksIn .45s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--works .transition-curtain{transform-origin:center;animation:gpuWorksOut .55s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes gpuWorksIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes gpuWorksOut{from{transform:scaleY(1)}to{transform:scaleY(0);visibility:hidden}}
+
+.transition-curtain.transition-travel.cover{animation:gpuTravelIn .45s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--travel .transition-curtain{animation:gpuTravelOut .55s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes gpuTravelIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes gpuTravelOut{from{transform:scale(1);opacity:1}to{transform:scale(1.12);opacity:0;visibility:hidden}}
+
+.transition-curtain.transition-achievements.cover{animation:gpuSkillsIn .45s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--achievements .transition-curtain{animation:gpuSkillsOut .55s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes gpuSkillsIn{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes gpuSkillsOut{from{transform:translate3d(0,0,0)}to{transform:translate3d(100%,0,0);visibility:hidden}}
+
+.transition-curtain.transition-contact.cover{animation:gpuContactIn .45s cubic-bezier(.77,0,.18,1) forwards}
+.route-enter--contact .transition-curtain{animation:gpuContactOut .55s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes gpuContactIn{from{transform:translate3d(0,100%,0)}to{transform:translate3d(0,0,0)}}
+@keyframes gpuContactOut{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-100%,0);visibility:hidden}}
